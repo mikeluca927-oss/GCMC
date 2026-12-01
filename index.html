@@ -457,6 +457,20 @@ footer .logo{white-space:normal;align-items:flex-start}
 .logos img[src*="millervalentine"]{height:66px}
 .logos img[src*="thompsonturner"]{height:42px}
 @media(max-width:600px){.logos>*,.logos>*:nth-child(2){height:72px}.logos img[src*="grace"]{height:46px}.logos img[src*="millervalentine"]{height:50px}.logos img[src*="thompsonturner"]{height:36px}}
+
+.social{display:flex;gap:var(--s3);margin-top:var(--s5);flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4) 0 var(--s3);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.social a:hover{background:#fff;color:var(--ink);border-color:#fff}
+.social.onred{margin-top:var(--s2)}
+.social.onred a{border-color:rgba(255,255,255,.5)}
+.social.onred a:hover{color:var(--g)}
+.menu .social a{font:600 12px/1 var(--sans);letter-spacing:.12em;padding:0 var(--s4) 0 var(--s3)}
+.menu-social{margin-top:var(--s6)}
+
+.jlinks .social a{display:inline-flex;grid-template-columns:none;padding:0 var(--s4) 0 var(--s3);background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.jlinks .social a:hover{background:#fff;color:var(--g)}
+.jlinks .social{margin-top:var(--s3)}
 </style>
 </head>
 <body>
@@ -469,6 +483,7 @@ footer .logo{white-space:normal;align-items:flex-start}
 </div></header>
 <div class="menu" id="menu" aria-hidden="true">
   <a href="/about" data-sec="about">About</a><a href="/the-build" data-sec="build">The Build</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get involved</a><a href="/join" data-sec="join">Join the club</a><a href="/contact" data-sec="contact">Contact</a>
+  <div class="social menu-social"><a href="https://www.instagram.com/gamecockconstructionmanagement/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.linkedin.com/company/gamecockconstructionmanagement" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6M7.5 7.5v.01M11 16.5v-6M11 13c0-1.6 1.1-2.6 2.5-2.6s2.5 1 2.5 2.6v3.5"/></svg><span>LinkedIn</span></a></div>
   <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate <span class="ar">→</span></a>
 </div>
 
@@ -523,6 +538,7 @@ footer .logo{white-space:normal;align-items:flex-start}
   <div class="jlinks rv d1">
     <a href="https://groupme.com/join_group/117891221/dtpdryfH" target="_blank" rel="noopener"><span class="t">GroupMe</span><b>Join the group chat</b><i>→</i></a>
     <a href="https://garnetgate.sa.sc.edu/organization/abcconstructionmanagementteam" target="_blank" rel="noopener"><span class="t">Garnet Gate</span><b>Become a member</b><i>→</i></a>
+    <div class="social onred"><a href="https://www.instagram.com/gamecockconstructionmanagement/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.linkedin.com/company/gamecockconstructionmanagement" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6M7.5 7.5v.01M11 16.5v-6M11 13c0-1.6 1.1-2.6 2.5-2.6s2.5 1 2.5 2.6v3.5"/></svg><span>LinkedIn</span></a></div>
   </div>
 </div></section>
 
@@ -692,6 +708,7 @@ footer .logo{white-space:normal;align-items:flex-start}
     <div>
       <a class="logo" href="/" data-sec="top"><img src="/mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
       <p>A student organization at the University of South Carolina's Molinaroli College of Engineering and Computing.</p>
+      <div class="social"><a href="https://www.instagram.com/gamecockconstructionmanagement/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.linkedin.com/company/gamecockconstructionmanagement" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6M7.5 7.5v.01M11 16.5v-6M11 13c0-1.6 1.1-2.6 2.5-2.6s2.5 1 2.5 2.6v3.5"/></svg><span>LinkedIn</span></a></div>
     </div>
     <div><h4>Navigate</h4><ul><li><a href="/about" data-sec="about">About</a></li><li><a href="/what-we-do" data-sec="what">What we do</a></li><li><a href="/the-build" data-sec="build">The build</a></li><li><a href="/competition" data-sec="competition">Competition</a></li><li><a href="/sponsors" data-sec="sponsors">Sponsors</a></li><li><a href="/get-involved" data-sec="involved">Get involved</a></li><li><a href="/join" data-sec="join">Join the club</a></li></ul></div>
     <div><h4>Give</h4><ul><li><a href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate online</a></li><li>Fund code A32991</li><li><a href="/give" data-sec="give">How to give</a></li><li><a href="/contact" data-sec="contact">Sponsor the team</a></li></ul></div>
