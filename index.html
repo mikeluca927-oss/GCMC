@@ -6,6 +6,11 @@
 <title>Gamecock CM | Support the Team</title>
 <meta name="description" content="Gamecock Construction Management at the University of South Carolina. Help send our team to the ABC Construction Management Competition in Denver.">
 
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#01050e">
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
@@ -179,9 +184,12 @@ body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
 .tl p{font-size:14.5px;color:rgba(255,255,255,.65);margin:0}
 .tl .st{display:inline-block;margin-top:var(--s4);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
 .tl .done .st{color:#d8434f}.tl .cur .st{color:#fff}
-.judged{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s7);align-items:baseline;margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid rgba(255,255,255,.16)}
-.judged .lbl{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gl)}
-.judged ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);font:600 26px/1.3 var(--serif);text-transform:uppercase}
+.judged{display:grid;grid-template-columns:160px minmax(0,1fr);gap:var(--s7);align-items:start;margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid rgba(255,255,255,.16)}
+.judged .lbl{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gl);padding-top:var(--s5)}
+.judged ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s6);counter-reset:j}
+.judged li{counter-increment:j;display:flex;align-items:baseline;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid rgba(255,255,255,.1);font:600 24px/1.2 var(--serif);text-transform:uppercase;white-space:nowrap}
+.judged li::before{content:counter(j,decimal-leading-zero);flex:none;width:26px;font:500 11px/1 var(--sans);letter-spacing:.1em;color:#d8434f;font-variant-numeric:tabular-nums}
+.judged li:nth-last-child(-n+3){border-bottom:0}
 .fine{font-size:12.5px;color:rgba(255,255,255,.45);margin-top:var(--s6)}
 
 /* money */
@@ -294,7 +302,12 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   .tl{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
   .tl>div{padding-top:0}
   .tl>div::before{left:-32px;top:0}
-  .judged{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .judged{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .judged .lbl{padding-top:0}
+  .judged ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5)}
+  .judged li{font-size:21px;white-space:normal}
+  .judged li:nth-last-child(-n+3){border-bottom:1px solid rgba(255,255,255,.1)}
+  .judged li:nth-last-child(-n+2){border-bottom:0}
   .logos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .terms{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
   footer .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -345,7 +358,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   .card:nth-child(even){margin-top:0}
   .statement p.big,.statement .tlink{margin-left:0}
 }
-@media(max-width:600px){.logos{gap:var(--s6)}.logos>*{height:56px}.logos>*:nth-child(2){transform:none}.card::before{font-size:56px}.statement .eyebrow{font-size:11px;letter-spacing:.14em}}
+@media(max-width:600px){.judged ul{grid-template-columns:minmax(0,1fr)}.judged li:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}.judged li:last-child{border-bottom:0}.logos{gap:var(--s6)}.logos>*{height:56px}.logos>*:nth-child(2){transform:none}.card::before{font-size:56px}.statement .eyebrow{font-size:11px;letter-spacing:.14em}}
 </style>
 </head>
 <body>
