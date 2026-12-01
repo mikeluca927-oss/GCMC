@@ -524,6 +524,15 @@ body.menu-open .nav{background:var(--dark)!important;color:#fff!important;box-sh
 @media(max-width:860px){.menu{bottom:0!important;max-height:none!important;height:auto;box-shadow:none}}
 body.menu-open .nav{box-shadow:none!important}
 .burger .bl{min-width:0!important;text-align:center}
+
+/* build scene: compositor-only reveal (transforms), no per-frame repaint */
+.scene{contain:layout paint;transform:translateZ(0)}
+.scene>img,.scene .lay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene .lay{position:absolute;inset:0;overflow:hidden;transform:translate3d(0,100%,0);will-change:transform;backface-visibility:hidden}
+.scene .lay img{transform:translate3d(0,-100%,0);will-change:transform;backface-visibility:hidden}
+.scene img:not(:first-child){clip-path:none!important}
+.scan{top:0!important;will-change:transform,opacity}
+@media(max-width:960px){.bstep{min-height:62vh!important}}
 </style>
 </head>
 <body>
@@ -600,7 +609,7 @@ body.menu-open .nav{box-shadow:none!important}
   <div class="wrap">
     <div class="pin" aria-hidden="true">
       <div class="scene" id="scene">
-        <img src="/stage-0.jpg" alt=""><img src="/stage-1.jpg" alt=""><img src="/stage-2.jpg" alt=""><img src="/stage-3.jpg" alt=""><img src="/stage-4.jpg" alt=""><img src="/stage-5.jpg" alt="">
+        <img src="/stage-0.jpg" srcset="/stage-0-sm.jpg 900w, /stage-0.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"><div class="lay"><img src="/stage-1.jpg" srcset="/stage-1-sm.jpg 900w, /stage-1.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div><div class="lay"><img src="/stage-2.jpg" srcset="/stage-2-sm.jpg 900w, /stage-2.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div><div class="lay"><img src="/stage-3.jpg" srcset="/stage-3-sm.jpg 900w, /stage-3.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div><div class="lay"><img src="/stage-4.jpg" srcset="/stage-4-sm.jpg 900w, /stage-4.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div><div class="lay"><img src="/stage-5.jpg" srcset="/stage-5-sm.jpg 900w, /stage-5.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div>
         <div class="scan" id="scan"></div>
       </div>
       <div class="scenecap"><span class="nm" id="sceneName">Breaking ground</span><span class="pos" id="scenePos"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -825,28 +834,48 @@ body.menu-open .nav{box-shadow:none!important}
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // scroll-built crane scene
-  const layers = [...document.querySelectorAll('#scene img')];
+  // scroll-built crane scene: eased, transform-only
+  const lays = [...document.querySelectorAll('#scene .lay')];
   const steps = [...document.querySelectorAll('[data-stage]')];
+  const scene = document.getElementById('scene');
   const scan = document.getElementById('scan'), nameEl = document.getElementById('sceneName'), pos = [...document.querySelectorAll('#scenePos i')];
   const pin = document.querySelector('.pin');
   const names = ['Breaking ground', 'Foundation', 'Steel frame', 'Floor slabs', 'Curtain wall', 'Topped out'];
-  let cur = -1;
-  const build = () => {
+  const target = lays.map(() => 0), val = lays.map(() => 0);
+  let cur = -1, loop = 0, last = 0;
+  const measure = () => {
     const vh = innerHeight, mobile = innerWidth <= 960;
-    const line = mobile ? pin.getBoundingClientRect().bottom + vh * .18 : vh * .62, span = mobile ? vh * .3 : vh * .45;
-    let now = 0, sp = null;
-    for (let i = 1; i < layers.length; i++) {
-      const st = steps[i]; if (!st) break;
+    const line = mobile ? pin.getBoundingClientRect().bottom + vh * .2 : vh * .62, span = mobile ? vh * .42 : vh * .5;
+    lays.forEach((_, k) => {
+      const st = steps[k + 1]; if (!st) return;
       let p = (line + span / 2 - st.getBoundingClientRect().top) / span;
-      p = Math.max(0, Math.min(1, p)); if (reduce) p = p > .5 ? 1 : 0;
-      layers[i].style.clipPath = `inset(${((1 - p) * 100).toFixed(2)}% 0 0 0)`;
-      if (p > .5) now = i;
-      if (p > 0 && p < 1) sp = p;
-    }
-    if (sp !== null) { scan.style.opacity = 1; scan.style.top = (1 - sp) * 100 + '%'; } else scan.style.opacity = 0;
+      p = Math.max(0, Math.min(1, p));
+      target[k] = reduce ? (p > .5 ? 1 : 0) : p;
+    });
+  };
+  const paint = () => {
+    let now = 0, sp = null;
+    lays.forEach((el, k) => {
+      const v = val[k], off = ((1 - v) * 100).toFixed(3);
+      el.style.transform = `translate3d(0,${off}%,0)`;
+      el.firstElementChild.style.transform = `translate3d(0,-${off}%,0)`;
+      if (v > .5) now = k + 1;
+      if (v > .002 && v < .998) sp = v;
+    });
+    if (sp !== null) { scan.style.opacity = 1; scan.style.transform = `translate3d(0,${((1 - sp) * scene.clientHeight).toFixed(1)}px,0)`; }
+    else scan.style.opacity = 0;
     if (now !== cur) { cur = now; nameEl.textContent = names[now]; pos.forEach((t, i) => t.classList.toggle('on', i <= now)); }
   };
+  const tick = t => {
+    const dt = Math.min(64, t - (last || t)); last = t;
+    const a = reduce ? 1 : 1 - Math.pow(1 - .14, dt / 16.67); // frame-rate independent easing
+    let moving = false;
+    val.forEach((v, k) => { const d = target[k] - v; if (Math.abs(d) > .0008) { val[k] = v + d * a; moving = true; } else val[k] = target[k]; });
+    paint();
+    loop = moving ? requestAnimationFrame(tick) : 0;
+    if (!moving) last = 0;
+  };
+  const build = () => { measure(); if (!loop) loop = requestAnimationFrame(tick); };
   let raf = 0;
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onNav(); build(); }); };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
