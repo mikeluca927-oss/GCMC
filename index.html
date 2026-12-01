@@ -359,6 +359,21 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   .statement p.big,.statement .tlink{margin-left:0}
 }
 @media(max-width:600px){.judged ul{grid-template-columns:minmax(0,1fr)}.judged li:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}.judged li:last-child{border-bottom:0}.logos{gap:var(--s6)}.logos>*{height:56px}.logos>*:nth-child(2){transform:none}.card::before{font-size:56px}.statement .eyebrow{font-size:11px;letter-spacing:.14em}}
+
+.people .yr{font-style:normal;color:var(--g2);font-weight:600}
+.people a span{white-space:nowrap;font-weight:600}
+.roster{margin-top:var(--s9);padding-top:var(--s6);border-top:1px solid var(--ink)}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s5)}
+.rhead .eyebrow{margin:0}
+.rnote{font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--mute)}
+.roster ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s7)}
+.roster li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.roster li b{font:600 21px/1.2 var(--serif);text-transform:uppercase}
+.roster li b{grid-column:1;grid-row:1}
+.roster li em{font-style:normal;font:600 17px/1.2 var(--serif);color:var(--g2);grid-column:2;grid-row:1;align-self:baseline}
+.roster li span{grid-column:1/-1;font:600 10.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+@media(max-width:960px){.roster ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5)}}
+@media(max-width:600px){.roster ul{grid-template-columns:minmax(0,1fr)}.roster{margin-top:var(--s8)}}
 </style>
 </head>
 <body>
@@ -494,13 +509,27 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
     <h2>Talk to the <em>board</em></h2>
     <p style="margin-top:var(--s5)">Questions about giving, sponsoring or an invoice for your company? Reach any of us directly. For gifts over $1,000, please contact us first.</p>
     <div class="people">
-      
-      <a href="mailto:resvanis@email.sc.edu"><div><b>Alexander Resvanis</b><small class="role">Co-President</small></div><span>resvanis@email.sc.edu</span></a>
-      <a href="mailto:rosenjm@email.sc.edu"><div><b>Jacob Rosen</b><small class="role">Co-President</small></div><span>rosenjm@email.sc.edu</span></a>
-      <a href="mailto:mluca@email.sc.edu"><div><b>Michael Luca</b><small class="role">Treasurer</small></div><span>mluca@email.sc.edu</span></a>
+      <a href="mailto:resvanis@email.sc.edu"><div><b>Alexander Resvanis <em class="yr">’28</em></b><small class="role">Co-President, Club Operations</small></div><span>Email →</span></a>
+      <a href="mailto:rosenjm@email.sc.edu"><div><b>Jacob Rosen <em class="yr">’28</em></b><small class="role">Co-President, Competition Operations</small></div><span>Email →</span></a>
+      <a href="mailto:mluca@email.sc.edu"><div><b>Mike Luca <em class="yr">’28</em></b><small class="role">Director of Finance</small></div><span>Email →</span></a>
     </div>
   </div>
-</div></div></section>
+</div>
+  <div class="roster rv">
+    <div class="rhead"><span class="eyebrow">The full board</span><span class="rnote">2026–27</span></div>
+    <ul>
+      <li><b>Alexander Resvanis</b><span>Co-President, Club Operations</span><em>’28</em></li>
+      <li><b>Jacob Rosen</b><span>Co-President, Competition Operations</span><em>’28</em></li>
+      <li><b>Mike Luca</b><span>Director of Finance</span><em>’28</em></li>
+      <li><b>Bryan Salvatierra Gohering</b><span>Director of University Relations</span><em>’29</em></li>
+      <li><b>Tristan Miller</b><span>Director of Secretarial Services</span><em>’28</em></li>
+      <li><b>Christian Harrell</b><span>Director of Marketing &amp; Recruitment</span><em>’28</em></li>
+      <li><b>Joseph Belmonte</b><span>Assistant Director of Recruitment</span><em>’29</em></li>
+      <li><b>Brian Elmo</b><span>Director of Sponsorship &amp; Alumni Relations</span><em>’28</em></li>
+      <li><b>Ben Hynes</b><span>Director of External Relations</span><em>’29</em></li>
+    </ul>
+  </div>
+</div></section>
 
 <section class="sec give" id="give"><div class="in">
   <div class="grid">
