@@ -433,17 +433,16 @@ footer .logo{white-space:normal;align-items:flex-start}
 @media(max-width:960px){.join .in{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.jlinks a{padding:var(--s4) var(--s5)}.jlinks b{font-size:24px}}
 
 /* nav links: even, roomy spacing */
-.links{gap:clamp(22px,2.2vw,40px)!important;font:600 13px/1 var(--sans)!important;letter-spacing:.08em!important}
-.links a{margin-right:-.08em}
-@media(max-width:1380px){.links,.nav .btn{display:none!important}.burger{display:block}}
+.links{gap:clamp(28px,2.8vw,44px)!important;font:600 13px/1 var(--sans)!important;letter-spacing:.08em!important}
+.links a{margin-right:-.08em;flex:none}
+@media(max-width:1100px){.links,.nav .btn{display:none!important}.burger{display:block}}
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav"><div class="in">
   <a class="logo" href="/" data-sec="top"><img src="/mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
-  <nav class="links" aria-label="Main"><a href="/about" data-sec="about">About</a><a href="/the-build" data-sec="build">The Build</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get involved</a><a href="/join" data-sec="join">Join the club</a><a href="/contact" data-sec="contact">Contact</a></nav>
-  <a class="navgoal" href="/give" data-sec="give" aria-label="Fundraising progress"><span><b data-pledged>$5,950</b> / $17,000</span><i></i></a>
+  <nav class="links" aria-label="Main"><a href="/about" data-sec="about">About</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get Involved</a><a href="/join" data-sec="join">Join</a><a href="/contact" data-sec="contact">Contact</a></nav>
   <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
@@ -693,12 +692,9 @@ footer .logo{white-space:normal;align-items:flex-start}
   document.querySelectorAll('[data-togo]').forEach(e => e.textContent = fmt(GOAL - PLEDGED));
   document.querySelector('.goalbar [data-count]').dataset.count = PLEDGED;
   const ps = document.getElementById('pctStat'); ps.dataset.count = Math.round(pct * 100);
-  const heroFill = document.getElementById('heroFill'), navGoal = document.querySelector('.navgoal');
+  const heroFill = document.getElementById('heroFill');
   const ease = k => 1 - Math.pow(1 - k, 4); // fast start, long soft landing
-  (() => { if (reduce) return navGoal.style.setProperty('--p', pct);
-    const t0 = performance.now() + 400, d = 3200;
-    const f = t => { const k = Math.max(0, Math.min(1, (t - t0) / d)); navGoal.style.setProperty('--p', pct * ease(k)); if (k < 1) requestAnimationFrame(f); };
-    requestAnimationFrame(f); })();
+
 
   // count-up: the number and its line rise together
   const countUp = el => {
