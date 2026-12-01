@@ -489,6 +489,35 @@ footer .logo{white-space:normal;align-items:flex-start}
 .follow .flabel{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .follow .social{margin-top:0}
 @media(max-width:600px){.follow{flex-direction:column;align-items:flex-start;gap:var(--s3)}}
+
+/* ---- header: keep links visible as long as possible ---- */
+@media(max-width:1200px){.links,.nav .btn{display:flex}}
+@media(max-width:1100px){.links{display:flex!important}.nav .btn{display:inline-flex!important}}
+.links{display:flex}
+@media(max-width:1180px){.nav .in{gap:var(--s5)}.links{gap:20px!important;font-size:12px!important;letter-spacing:.06em!important}.nav .btn{padding:0 var(--s4)}}
+@media(max-width:1060px){.logo small{font-size:9px;letter-spacing:.12em}}
+@media(max-width:860px){.links,.nav .btn{display:none!important}}
+/* ---- dropdown menu (phones / when links don't fit) ---- */
+.burger{display:none;align-items:center;gap:8px;width:auto;height:44px;padding:0 var(--s4);border:1px solid currentColor;border-color:rgba(127,127,127,.45);background:none;color:inherit;cursor:pointer;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .2s,border-color .2s}
+.burger svg{width:12px;height:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+body.menu-open .burger svg{transform:rotate(180deg)}
+.burger:hover{border-color:currentColor}
+@media(max-width:860px){.burger{display:inline-flex!important}}
+.nav.compact .burger{display:inline-flex!important}
+.menu{position:fixed;inset:var(--nav) 0 auto 0;z-index:49;display:block;background:var(--dark);color:#fff;padding:var(--s3) max(5vw,20px) var(--s6);max-height:calc(100vh - var(--nav));overflow-y:auto;
+  opacity:0;visibility:hidden;transform:translateY(-12px);clip-path:inset(0 0 100% 0);
+  transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),clip-path .42s cubic-bezier(.2,.8,.2,1),visibility 0s .42s;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.menu.open{opacity:1;visibility:visible;transform:none;clip-path:inset(0 0 0 0);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),clip-path .42s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.menu a[data-sec]{display:flex;align-items:center;justify-content:space-between;font:700 22px/1 var(--serif)!important;letter-spacing:.02em;padding:var(--s4) 0!important;border-bottom:1px solid rgba(255,255,255,.1);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s,color .2s}
+.menu.open a[data-sec]{opacity:1;transform:none}
+.menu.open a[data-sec]:nth-child(1){transition-delay:.04s}.menu.open a[data-sec]:nth-child(2){transition-delay:.07s}.menu.open a[data-sec]:nth-child(3){transition-delay:.1s}.menu.open a[data-sec]:nth-child(4){transition-delay:.13s}.menu.open a[data-sec]:nth-child(5){transition-delay:.16s}.menu.open a[data-sec]:nth-child(6){transition-delay:.19s}.menu.open a[data-sec]:nth-child(7){transition-delay:.22s}
+.menu .menu-social{margin-top:var(--s5)}
+.menu .btn{display:flex;width:100%;justify-content:center;margin-top:var(--s4)!important}
+body.menu-open .nav{background:var(--dark)!important;color:#fff!important;box-shadow:none}
+@media(min-width:861px){.menu{left:auto;right:max(5vw,20px);width:340px;border-top:2px solid var(--g2)}}
+@media(prefers-reduced-motion:reduce){.menu,.menu a[data-sec]{transition:none!important;transform:none!important}}
+
+.burger .bl{display:inline!important;width:auto!important;height:auto!important;background:none!important;margin:0!important;transform:none!important;opacity:1!important;min-width:3.4em;text-align:left}
 </style>
 </head>
 <body>
@@ -497,7 +526,7 @@ footer .logo{white-space:normal;align-items:flex-start}
   <a class="logo" href="/" data-sec="top"><img src="/mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
   <nav class="links" aria-label="Main"><a href="/about" data-sec="about">About</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get Involved</a><a href="/join" data-sec="join">Join</a><a href="/contact" data-sec="contact">Contact</a></nav>
   <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate</a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span class="bl">Menu</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
 </div></header>
 <div class="menu" id="menu" aria-hidden="true">
   <a href="/about" data-sec="about">About</a><a href="/the-build" data-sec="build">The Build</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get involved</a><a href="/join" data-sec="join">Join the club</a><a href="/contact" data-sec="contact">Contact</a>
@@ -782,7 +811,8 @@ footer .logo{white-space:normal;align-items:flex-start}
   const onNav = () => nav.classList.toggle('solid', scrollY > 40);
   // menu
   const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-  const setMenu = open => { document.body.classList.toggle('menu-open', open); menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); document.body.style.overflow = open ? 'hidden' : ''; };
+  const setMenu = open => { document.body.classList.toggle('menu-open', open); menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); burger.querySelector('.bl').textContent = open ? 'Close' : 'Menu'; };
+  document.addEventListener('click', e => { if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) setMenu(false); });
   burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -889,7 +919,7 @@ footer .logo{white-space:normal;align-items:flex-start}
       if (getComputedStyle(links).display === 'none') return;
       const a = [...links.children].map(e => e.getBoundingClientRect());
       const need = 20, l = logo.getBoundingClientRect(), b = btn.getBoundingClientRect();
-      const tight = a[0].left - l.right < need || b.left - a[a.length - 1].right < need || a.some(r => r.height > 30);
+      const tight = a[0].left - l.right < need || b.left - a[a.length - 1].right < need || a.some(r => Math.abs(r.top - a[0].top) > 4);
       nav.classList.toggle('compact', tight);
     };
     fit(); addEventListener('resize', fit);
