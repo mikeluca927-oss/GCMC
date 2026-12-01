@@ -448,6 +448,15 @@ footer .logo{white-space:normal;align-items:flex-start}
   .bstep{min-height:46vh}
   footer .logo small{max-width:none;white-space:nowrap}
 }
+
+/* sponsor logos: one baseline, optically matched sizes */
+.logos{align-items:center!important}
+.logos>*,.logos>*:nth-child(2){transform:none!important;height:120px;display:flex;align-items:center;justify-content:center}
+.logos img{width:auto;max-width:100%;object-fit:contain}
+.logos img[src*="grace"]{height:60px}
+.logos img[src*="millervalentine"]{height:66px}
+.logos img[src*="thompsonturner"]{height:42px}
+@media(max-width:600px){.logos>*,.logos>*:nth-child(2){height:72px}.logos img[src*="grace"]{height:46px}.logos img[src*="millervalentine"]{height:50px}.logos img[src*="thompsonturner"]{height:36px}}
 </style>
 </head>
 <body>
