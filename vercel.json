@@ -16,5 +16,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/donate",
+      "destination": "https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c",
+      "permanent": false
+    }
   ]
 }
