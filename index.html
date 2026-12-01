@@ -436,6 +436,18 @@ footer .logo{white-space:normal;align-items:flex-start}
 .links{gap:clamp(28px,2.8vw,44px)!important;font:600 13px/1 var(--sans)!important;letter-spacing:.08em!important}
 .links a{margin-right:-.08em;flex:none}
 @media(max-width:1100px){.links,.nav .btn{display:none!important}.burger{display:block}}
+
+/* phone polish */
+.menu a{color:#fff;opacity:1}
+.menu a:hover{color:#e0414e}
+.menu .btn{font:600 13px/1 var(--sans);letter-spacing:.16em;min-height:56px;padding:0 var(--s6);margin-top:var(--s6)}
+@media(max-width:600px){
+  .hero .ctas{flex-direction:column;align-items:stretch;gap:var(--s3)}
+  .hero .ctas .btn,.cta .row .btn{width:100%}
+  .cta .row{flex-direction:column;align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto}
+  .bstep{min-height:46vh}
+  footer .logo small{max-width:none;white-space:nowrap}
+}
 </style>
 </head>
 <body>
