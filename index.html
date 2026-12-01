@@ -472,6 +472,18 @@ footer .logo{white-space:normal;align-items:flex-start}
 .jlinks .social a{display:inline-flex;grid-template-columns:none;padding:0 var(--s4) 0 var(--s3);background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .jlinks .social a:hover{background:#fff;color:var(--g)}
 .jlinks .social{margin-top:var(--s3)}
+
+/* nav auto-collapses whenever links would crowd the logo or the Donate button */
+.nav.compact .links,.nav.compact .btn{display:none!important}
+.nav.compact .burger{display:block!important}
+.nav .btn{flex:none}
+
+/* stats: numbers size to their column, 2x2 before they can collide */
+.stats .grid{gap:var(--s5)}
+.stat{padding-left:var(--s3);padding-right:var(--s3)}
+.stat b{font-size:clamp(44px,4.4vw,64px)!important;white-space:nowrap}
+@media(max-width:1200px){.stats .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:0}.stat b{font-size:clamp(44px,7vw,72px)!important}}
+@media(max-width:600px){.stat b{font-size:clamp(36px,10.5vw,52px)!important}}
 </style>
 </head>
 <body>
@@ -860,6 +872,23 @@ footer .logo{white-space:normal;align-items:flex-start}
       const land = () => go(start, false);
       requestAnimationFrame(land); addEventListener('load', () => setTimeout(land, 50));
     }
+  }
+
+
+  // collapse the header to the menu button whenever the links don't truly fit
+  {
+    const nav = document.getElementById('nav'), links = nav.querySelector('.links'), logo = nav.querySelector('.logo'), btn = nav.querySelector('.btn');
+    const fit = () => {
+      nav.classList.remove('compact');
+      if (getComputedStyle(links).display === 'none') return;
+      const a = [...links.children].map(e => e.getBoundingClientRect());
+      const need = 20, l = logo.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      const tight = a[0].left - l.right < need || b.left - a[a.length - 1].right < need || a.some(r => r.height > 30);
+      nav.classList.toggle('compact', tight);
+    };
+    fit(); addEventListener('resize', fit);
+    document.fonts && document.fonts.ready.then(fit);
+    new ResizeObserver(fit).observe(document.documentElement);
   }
 
   // copy fund code
