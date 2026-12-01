@@ -399,19 +399,33 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
 .mails span{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-left:auto;margin-right:var(--s4)}
 @media(max-width:960px){.after{grid-template-columns:minmax(0,1fr);gap:var(--s5);padding:var(--s5)}}
 @media(max-width:600px){.mails span{display:none}}
+
+.involved{background:var(--paper)}
+.ihead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:end;margin-bottom:var(--s8)}
+.ihead p{margin:0;color:var(--ink2);font-size:17px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7)}
+.ways>div{border-top:2px solid var(--ink);padding-top:var(--s5)}
+.ways .n{display:block;font:800 56px/.8 var(--serif);color:rgba(115,0,10,.16);margin-bottom:var(--s4)}
+.ways h3{font-size:30px;margin-bottom:var(--s3)}
+.ways p{color:var(--ink2);font-size:15.5px;margin:0}
+.iact{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;margin-top:var(--s8)}
+.iact span{font-size:14px;color:var(--mute)}
+footer .logo small{white-space:normal;line-height:1.35;max-width:190px}
+footer .logo{white-space:normal;align-items:flex-start}
+@media(max-width:960px){.ihead,.ways{grid-template-columns:minmax(0,1fr)}.ihead{gap:var(--s4);margin-bottom:var(--s6)}.ways{gap:var(--s6)}}
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav"><div class="in">
   <a class="logo" href="#top"><img src="mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
-  <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a></nav>
+  <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#involved">Get involved</a><a href="#contact">Contact</a></nav>
   <a class="navgoal" href="#give" aria-label="Fundraising progress"><span><b data-pledged>$5,950</b> / $17,000</span><i></i></a>
   <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" aria-hidden="true">
-  <a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#involved">Get involved</a><a href="#contact">Contact</a>
   <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate <span class="ar">→</span></a>
 </div>
 
@@ -529,6 +543,19 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   </div>
 </div></section>
 
+<section class="sec involved" id="involved"><div class="in">
+  <div class="ihead">
+    <div><div class="eyebrow rv">Other ways to help</div><h2 class="rv d1">Your time builds us <em>too</em></h2></div>
+    <p class="rv d2">What our members learn from industry matters as much as what we raise. If you'd like to share your experience, open your jobsite or meet the next class of builders, we'd love to hear from you.</p>
+  </div>
+  <div class="ways">
+    <div class="rv"><span class="n">01</span><h3>Talk to the club</h3><p>Come to a meeting and walk us through a project, your career path or how your company works. Lunch-and-learns and Q&amp;As welcome.</p></div>
+    <div class="rv d1"><span class="n">02</span><h3>Host a site visit</h3><p>Let our members see an active job up close with the people running it: the schedule, the safety plan and the decisions behind them.</p></div>
+    <div class="rv d2"><span class="n">03</span><h3>Network with members</h3><p>Meet students heading into construction for internships, mentorship or your next hire. We're glad to set up an introduction.</p></div>
+  </div>
+  <div class="iact rv"><a class="btn" href="mailto:resvanis@email.sc.edu,rosenjm@email.sc.edu?subject=Working%20with%20Gamecock%20CM&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20get%20involved%20with%20the%20Gamecock%20Construction%20Management%20Club.%0A%0AName%3A%0ACompany%20/%20role%3A%0AWhat%20I%27m%20interested%20in%20%28talk%20to%20the%20club%2C%20host%20a%20site%20visit%2C%20networking%2C%20other%29%3A%0A%0AThanks%21">Get involved <span class="ar">→</span></a><span>Emails our co-presidents, Alex and Jacob</span></div>
+</div></section>
+
 <section class="sec board" id="contact"><div class="in"><div class="grid">
   <figure class="rv"><img src="board.jpg" alt="The Gamecock Construction Management board outside the Molinaroli College of Engineering and Computing"><figcaption>Our board · 300 Main Street, Columbia</figcaption></figure>
   <div class="rv d1">
@@ -611,7 +638,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
       <a class="logo" href="#top"><img src="mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
       <p>A student organization at the University of South Carolina's Molinaroli College of Engineering and Computing.</p>
     </div>
-    <div><h4>Navigate</h4><ul><li><a href="#about">About</a></li><li><a href="#what">What we do</a></li><li><a href="#build">The build</a></li><li><a href="#competition">Competition</a></li><li><a href="#sponsors">Sponsors</a></li></ul></div>
+    <div><h4>Navigate</h4><ul><li><a href="#about">About</a></li><li><a href="#what">What we do</a></li><li><a href="#build">The build</a></li><li><a href="#competition">Competition</a></li><li><a href="#sponsors">Sponsors</a></li><li><a href="#involved">Get involved</a></li></ul></div>
     <div><h4>Give</h4><ul><li><a href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate online</a></li><li>Fund code A32991</li><li><a href="#give">How to give</a></li><li><a href="#contact">Sponsor the team</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:mluca@email.sc.edu">mluca@email.sc.edu</a></li><li><a href="mailto:resvanis@email.sc.edu">resvanis@email.sc.edu</a></li><li><a href="mailto:rosenjm@email.sc.edu">rosenjm@email.sc.edu</a></li><li>300 Main Street, Columbia, SC</li></ul></div>
   </div>
