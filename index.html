@@ -73,7 +73,7 @@ p{margin:0 0 var(--s4)}
 .navgoal span{font:500 12px/1 var(--sans);letter-spacing:.04em;white-space:nowrap}
 .navgoal span b{font-weight:600}
 .navgoal i{display:block;height:3px;background:rgba(127,127,127,.3);position:relative}
-.navgoal i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--g2)}
+.navgoal i::after{content:"";position:absolute;inset:0;background:var(--g2);transform-origin:0 50%;transform:scaleX(var(--p,0));will-change:transform}
 .nav .btn{min-height:44px;padding:0 var(--s5)}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:0}
 .burger span{display:block;width:24px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .3s,opacity .3s}
@@ -88,7 +88,7 @@ body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#111;overflow:hidden}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.08);animation:kb 14s ease-out forwards}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.08);animation:kb 14s ease-out forwards;will-change:transform;backface-visibility:hidden}
 @keyframes kb{to{transform:scale(1)}}
 .hero{background:#01050e}.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(1,5,14,.85) 0%,rgba(1,5,14,.55) 40%,rgba(1,5,14,0) 65%),linear-gradient(0deg,rgba(1,5,14,.95) 0%,rgba(1,5,14,0) 42%)}
 .hero .in{position:relative;z-index:2;width:100%;max-width:1320px}
@@ -99,11 +99,12 @@ body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
 .hero .call a{display:block;font:500 14px var(--sans);letter-spacing:.02em;text-transform:none;color:#fff;text-decoration:none}
 .goalbar{position:relative;z-index:2;margin-top:var(--s9);border-top:1px solid rgba(255,255,255,.18);padding:var(--s6) 0 var(--s7)}
 .goalbar .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:var(--s7)}
-.goalbar .amt{font:800 clamp(56px,6.4vw,88px)/.9 var(--serif)}
+.goalbar .amt{font:800 clamp(56px,6.4vw,88px)/.9 var(--serif);font-variant-numeric:tabular-nums}
 .goalbar .lbl{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:var(--s3)}
 .goalbar .track{height:6px;background:rgba(255,255,255,.18);position:relative;margin-bottom:var(--s3)}
-.goalbar .track i{position:absolute;inset:0 auto 0 0;width:0;background:var(--g2)}
-.goalbar .track i::after{content:"";position:absolute;right:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:#fff;border:3px solid var(--g2);border-radius:50%}
+.goalbar .track i{position:absolute;inset:0;background:var(--g2);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+.goalbar .track .run{position:absolute;inset:0;transform:translateX(0);will-change:transform;pointer-events:none}
+.goalbar .track .dot{position:absolute;left:0;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--g2);transform:translate(-50%,-50%)}
 .goalbar .marks{display:flex;justify-content:space-between;font:500 11px/1 var(--sans);letter-spacing:.12em;color:rgba(255,255,255,.55)}
 .goalbar .side{text-align:right}
 .goalbar .side b{display:block;font:700 38px/1 var(--serif);margin-bottom:var(--s2)}
@@ -113,9 +114,9 @@ body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
 .stats .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .stat{text-align:center;padding:var(--s8) var(--s4)}
 .stat+.stat{border-left:1px solid rgba(255,255,255,.12)}
-.stat b{display:block;font:700 clamp(48px,5.4vw,72px)/1 var(--serif)}
+.stat b{display:block;font:700 clamp(48px,5.4vw,72px)/1 var(--serif);font-variant-numeric:tabular-nums}
 .stat .ln{display:block;width:64px;height:2px;margin:var(--s4) auto 0;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
-.stat .ln i{position:absolute;inset:0 auto 0 0;width:0;background:#d8434f}
+.stat .ln i{position:absolute;inset:0;background:#d8434f;transform-origin:0 50%;transform:scaleX(0);will-change:transform}
 .stat span{display:block;margin-top:var(--s3);font:500 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gl)}
 
 /* statement */
@@ -141,8 +142,8 @@ body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
 .scene{position:relative;width:100%;aspect-ratio:1600/1195}
 .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scene img:not(:first-child){clip-path:inset(100% 0 0 0)}
-.scan{position:absolute;left:28%;right:6%;height:1px;background:var(--g2);opacity:0;pointer-events:none}
-.scan::before{content:"";position:absolute;left:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:var(--g2)}
+.scan{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:var(--g2);opacity:0;pointer-events:none;will-change:top;transition:opacity .3s}
+.scan::before,.scan::after{content:"";position:absolute;top:50%;left:0;width:12px;height:12px;border-radius:50%;background:var(--g2);transform:translateY(-50%)}.scan::after{left:auto;right:0}
 .scenecap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid rgba(27,26,25,.14)}
 .scenecap .nm{font:700 26px/1 var(--serif);text-transform:uppercase;letter-spacing:.02em}
 .scenecap .pos{display:flex;gap:6px}
@@ -368,7 +369,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
     <div class="goalbar rv d3" aria-label="Fundraising progress">
       <div class="row">
         <div><div class="lbl">Pledged so far</div><div class="amt" data-count="5950">$5,950</div></div>
-        <div><div class="track"><i id="heroFill"></i></div><div class="marks"><span>$0</span><span>Team to Denver · $17,000</span></div></div>
+        <div><div class="track"><i id="heroFill"></i><span class="run" id="heroRun"><span class="dot"></span></span></div><div class="marks"><span>$0</span><span>Team to Denver · $17,000</span></div></div>
         <div class="side"><b data-togo>$11,050</b><div class="lbl" style="margin:0">To go</div></div>
       </div>
     </div>
@@ -379,7 +380,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   <div class="stat"><b data-count="17000" data-prefix="$">$17,000</b><em class="ln"><i></i></em><span>Fundraising goal</span></div>
   <div class="stat"><b data-count="35" data-suffix="%" id="pctStat">35%</b><em class="ln"><i></i></em><span>Funded so far</span></div>
   <div class="stat"><b data-count="3">3</b><em class="ln"><i></i></em><span>Founding sponsors</span></div>
-  <div class="stat"><b>Denver</b><span>Competing March 2027</span></div>
+  <div class="stat"><b>Denver</b><em class="ln"><i style="transform:none"></i></em><span>Competing March 2027</span></div>
 </div></div></section>
 
 <section class="sec statement" id="about"><div class="in">
@@ -540,10 +541,10 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   document.querySelector('.goalbar [data-count]').dataset.count = PLEDGED;
   const ps = document.getElementById('pctStat'); ps.dataset.count = Math.round(pct * 100);
   const heroFill = document.getElementById('heroFill'), navGoal = document.querySelector('.navgoal');
-  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // smooth in and out
-  (() => { if (reduce) return navGoal.style.setProperty('--p', pct * 100 + '%');
+  const ease = k => 1 - Math.pow(1 - k, 4); // fast start, long soft landing
+  (() => { if (reduce) return navGoal.style.setProperty('--p', pct);
     const t0 = performance.now() + 400, d = 3200;
-    const f = t => { const k = Math.max(0, Math.min(1, (t - t0) / d)); navGoal.style.setProperty('--p', pct * 100 * ease(k) + '%'); if (k < 1) requestAnimationFrame(f); };
+    const f = t => { const k = Math.max(0, Math.min(1, (t - t0) / d)); navGoal.style.setProperty('--p', pct * ease(k)); if (k < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f); })();
 
   // count-up: the number and its line rise together
@@ -551,7 +552,9 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
     const end = +el.dataset.count, hero = !!el.closest('.goalbar'), pre = el.dataset.prefix || (hero ? '$' : ''), suf = el.dataset.suffix || '';
     const line = hero ? heroFill : el.parentElement.querySelector('.ln i');
     const lineEnd = hero ? pct : (suf === '%' ? end / 100 : 1);
-    const show = k => { el.textContent = pre + Math.round(end * k).toLocaleString('en-US') + suf; if (line) line.style.width = lineEnd * k * 100 + '%'; };
+    const run = hero ? document.getElementById('heroRun') : null;
+    let last = '';
+    const show = k => { const t = pre + Math.round(end * k).toLocaleString('en-US') + suf; if (t !== last) { el.textContent = t; last = t; } if (line) line.style.transform = 'scaleX(' + (lineEnd * k).toFixed(4) + ')'; if (run) run.style.transform = 'translateX(' + (lineEnd * k * 100).toFixed(3) + '%)'; };
     if (reduce) return show(1);
     show(0);
     const t0 = performance.now(), d = hero ? 3400 : 2800;
