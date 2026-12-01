@@ -17,18 +17,18 @@
 
 <meta name="description" content="Gamecock Construction Management at the University of South Carolina. Help send our team to the ABC Construction Management Competition in Denver.">
 
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#01050e">
 <style>
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/fonts/barlow-latin-600-normal.woff2) format("woff2")}
 /* VOICE: a serious student org pitching contractors; built like a real firm's site (HAC as the bar)
    IDEA: the fundraiser is a building going up; the crane section shows each gift's layer
    PICTURE: full-bleed board photo hero; a pinned, scroll-built crane scene in the middle of the page
@@ -40,7 +40,7 @@
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
 --serif:"Barlow Condensed","Arial Narrow",sans-serif;--sans:Barlow,system-ui,sans-serif;--nav:76px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+html{scroll-padding-top:var(--nav)}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 img{display:block;max-width:100%}
@@ -423,25 +423,25 @@ footer .logo{white-space:normal;align-items:flex-start}
 <body>
 
 <header class="nav" id="nav"><div class="in">
-  <a class="logo" href="#top"><img src="mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
-  <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#involved">Get involved</a><a href="#contact">Contact</a></nav>
-  <a class="navgoal" href="#give" aria-label="Fundraising progress"><span><b data-pledged>$5,950</b> / $17,000</span><i></i></a>
+  <a class="logo" href="/" data-sec="top"><img src="/mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
+  <nav class="links" aria-label="Main"><a href="/about" data-sec="about">About</a><a href="/the-build" data-sec="build">The Build</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get involved</a><a href="/contact" data-sec="contact">Contact</a></nav>
+  <a class="navgoal" href="/give" data-sec="give" aria-label="Fundraising progress"><span><b data-pledged>$5,950</b> / $17,000</span><i></i></a>
   <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" aria-hidden="true">
-  <a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#involved">Get involved</a><a href="#contact">Contact</a>
+  <a href="/about" data-sec="about">About</a><a href="/the-build" data-sec="build">The Build</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get involved</a><a href="/contact" data-sec="contact">Contact</a>
   <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate <span class="ar">→</span></a>
 </div>
 
 <section class="hero" id="top">
-  <img class="bg" src="hero.jpg" alt="">
+  <img class="bg" src="/hero.jpg" alt="">
   <div class="in">
     <div class="copy">
       <div class="eyebrow rv">University of South Carolina</div>
       <h1 class="rv d1">Building the next generation of <em>builders.</em></h1>
       <p class="lead rv d2">Gamecock Construction Management puts USC students on jobsites, in front of industry, and this March, in competition against the best construction programs in the country.</p>
-      <div class="ctas rv d3"><a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate now <span class="ar">→</span></a><a class="btn line" href="#sponsors">Become a sponsor</a></div>
+      <div class="ctas rv d3"><a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate now <span class="ar">→</span></a><a class="btn line" href="/sponsors" data-sec="sponsors">Become a sponsor</a></div>
     </div>
     <div class="goalbar rv d3" aria-label="Fundraising progress">
       <div class="row">
@@ -463,7 +463,7 @@ footer .logo{white-space:normal;align-items:flex-start}
 <section class="sec statement" id="about"><div class="in">
   <div class="eyebrow c rv">About the club</div>
   <p class="big rv d1">We're a student organization at the University of South Carolina for students who want to build. We take members onto active jobsites, bring construction companies to campus, connect students with the people who hire, and send a team to compete nationally every year.</p>
-  <a class="tlink rv d2" href="#what">What we do <span>→</span></a>
+  <a class="tlink rv d2" href="/what-we-do" data-sec="what">What we do <span>→</span></a>
 </div></section>
 
 <section class="sec services" id="what"><div class="in">
@@ -480,7 +480,7 @@ footer .logo{white-space:normal;align-items:flex-start}
   <div class="wrap">
     <div class="pin" aria-hidden="true">
       <div class="scene" id="scene">
-        <img src="stage-0.jpg" alt=""><img src="stage-1.jpg" alt=""><img src="stage-2.jpg" alt=""><img src="stage-3.jpg" alt=""><img src="stage-4.jpg" alt=""><img src="stage-5.jpg" alt="">
+        <img src="/stage-0.jpg" alt=""><img src="/stage-1.jpg" alt=""><img src="/stage-2.jpg" alt=""><img src="/stage-3.jpg" alt=""><img src="/stage-4.jpg" alt=""><img src="/stage-5.jpg" alt="">
         <div class="scan" id="scan"></div>
       </div>
       <div class="scenecap"><span class="nm" id="sceneName">Breaking ground</span><span class="pos" id="scenePos"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -522,15 +522,15 @@ footer .logo{white-space:normal;align-items:flex-start}
 <section class="sec sponsors" id="sponsors"><div class="in">
   <div class="head"><div class="eyebrow c rv">Our sponsors</div><h2 class="rv d1">Built with the support of</h2><p class="rv d2">Thank you to the companies that have already invested in our team.</p></div>
   <div class="logos rv">
-    <div><img src="logo-grace.png" alt="Grace Construction Group"></div>
-    <div><img src="logo-millervalentine.png" alt="Miller Valentine Construction"></div>
-    <div><img src="logo-thompsonturner.png" alt="Thompson Turner Construction"></div>
+    <div><img src="/logo-grace.png" alt="Grace Construction Group"></div>
+    <div><img src="/logo-millervalentine.png" alt="Miller Valentine Construction"></div>
+    <div><img src="/logo-thompsonturner.png" alt="Thompson Turner Construction"></div>
   </div>
   <div class="perks">
     <div class="slide rv" aria-label="Preview of the sponsor slide in our competition deck">
-      <div class="sh"><span>Gamecock Construction Management · ABC CMC 2027</span><img src="mark.png" alt=""></div>
+      <div class="sh"><span>Gamecock Construction Management · ABC CMC 2027</span><img src="/mark.png" alt=""></div>
       <div class="st">Thank you to our <em>sponsors</em></div>
-      <div class="sl"><div><img src="logo-grace.png" alt=""></div><div><img src="logo-millervalentine.png" alt=""></div><div><img src="logo-thompsonturner.png" alt=""></div><div class="you">Your logo</div></div>
+      <div class="sl"><div><img src="/logo-grace.png" alt=""></div><div><img src="/logo-millervalentine.png" alt=""></div><div><img src="/logo-thompsonturner.png" alt=""></div><div class="you">Your logo</div></div>
     </div>
     <div class="rv d1">
       <div class="eyebrow">Sponsorship</div>
@@ -543,7 +543,7 @@ footer .logo{white-space:normal;align-items:flex-start}
         <li>An invoice through the University if your company needs one</li>
         <li>Just email us your logo after you give</li>
       </ul>
-      <a class="btn" href="#contact">Talk to us about sponsoring <span class="ar">→</span></a>
+      <a class="btn" href="/contact" data-sec="contact">Talk to us about sponsoring <span class="ar">→</span></a>
     </div>
   </div>
 </div></section>
@@ -562,7 +562,7 @@ footer .logo{white-space:normal;align-items:flex-start}
 </div></section>
 
 <section class="sec board" id="contact"><div class="in"><div class="grid">
-  <figure class="rv"><img src="board.jpg" alt="The Gamecock Construction Management board outside the Molinaroli College of Engineering and Computing"><figcaption>Our board · 300 Main Street, Columbia</figcaption></figure>
+  <figure class="rv"><img src="/board.jpg" alt="The Gamecock Construction Management board outside the Molinaroli College of Engineering and Computing"><figcaption>Our board · 300 Main Street, Columbia</figcaption></figure>
   <div class="rv d1">
     <div class="eyebrow">Get in touch</div>
     <h2>Talk to the <em>board</em></h2>
@@ -608,7 +608,7 @@ footer .logo{white-space:normal;align-items:flex-start}
         <li><div><b>Check the fund</b><span>The Gift Summary should show "(a32991) The Gamecock Construction Management Club Fund." If it doesn't, search A32991 in the fund box.</span></div></li>
         <li><div><b>Choose your amount</b><span>Complete your gift. Every dollar moves the bar at the top of this page.</span></div></li>
       </ol>
-      <div class="qr"><img src="qr.png" alt="QR code for donate.sc.edu" width="104" height="104"><div><b>Scan to give</b><span>Opens USC's giving page with our fund selected</span></div></div>
+      <div class="qr"><img src="/qr.png" alt="QR code for donate.sc.edu" width="104" height="104"><div><b>Scan to give</b><span>Opens USC's giving page with our fund selected</span></div></div>
     </div>
   </div>
   <div class="after rv">
@@ -634,17 +634,17 @@ footer .logo{white-space:normal;align-items:flex-start}
 <section class="sec cta"><div class="in">
   <div class="eyebrow c rv">Road to Denver</div>
   <h2 class="rv d1">Help us put up the <em>last floor.</em></h2>
-  <div class="row rv d2"><a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Give now <span class="ar">→</span></a><a class="btn line" href="#contact">Sponsor the team</a></div>
+  <div class="row rv d2"><a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Give now <span class="ar">→</span></a><a class="btn line" href="/contact" data-sec="contact">Sponsor the team</a></div>
 </div></section>
 
 <footer><div class="in">
   <div class="grid">
     <div>
-      <a class="logo" href="#top"><img src="mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
+      <a class="logo" href="/" data-sec="top"><img src="/mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
       <p>A student organization at the University of South Carolina's Molinaroli College of Engineering and Computing.</p>
     </div>
-    <div><h4>Navigate</h4><ul><li><a href="#about">About</a></li><li><a href="#what">What we do</a></li><li><a href="#build">The build</a></li><li><a href="#competition">Competition</a></li><li><a href="#sponsors">Sponsors</a></li><li><a href="#involved">Get involved</a></li></ul></div>
-    <div><h4>Give</h4><ul><li><a href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate online</a></li><li>Fund code A32991</li><li><a href="#give">How to give</a></li><li><a href="#contact">Sponsor the team</a></li></ul></div>
+    <div><h4>Navigate</h4><ul><li><a href="/about" data-sec="about">About</a></li><li><a href="/what-we-do" data-sec="what">What we do</a></li><li><a href="/the-build" data-sec="build">The build</a></li><li><a href="/competition" data-sec="competition">Competition</a></li><li><a href="/sponsors" data-sec="sponsors">Sponsors</a></li><li><a href="/get-involved" data-sec="involved">Get involved</a></li></ul></div>
+    <div><h4>Give</h4><ul><li><a href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate online</a></li><li>Fund code A32991</li><li><a href="/give" data-sec="give">How to give</a></li><li><a href="/contact" data-sec="contact">Sponsor the team</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:mluca@email.sc.edu">mluca@email.sc.edu</a></li><li><a href="mailto:resvanis@email.sc.edu">resvanis@email.sc.edu</a></li><li><a href="mailto:rosenjm@email.sc.edu">rosenjm@email.sc.edu</a></li><li>300 Main Street, Columbia, SC</li></ul></div>
   </div>
   <div class="bot"><span>© 2026 Gamecock Construction Management</span><span>University of South Carolina</span></div>
@@ -768,6 +768,33 @@ footer .logo{white-space:normal;align-items:flex-start}
       io2.disconnect();
     }, { threshold: .3 });
     io2.observe(wrap);
+  }
+
+
+  // clean URLs: /about, /competition ... scroll to the matching section
+  {
+    const map = {"/": "top", "/about": "about", "/what-we-do": "what", "/the-build": "build", "/competition": "competition", "/sponsors": "sponsors", "/get-involved": "involved", "/contact": "contact", "/give": "give"};
+    const go = (sec, smooth) => {
+      const el = document.getElementById(sec);
+      if (!el) return;
+      const y = sec === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 72) + 1;
+      scrollTo({ top: y, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[data-sec]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const path = a.getAttribute('href');
+      if (location.pathname !== path) history.pushState({ sec: a.dataset.sec }, '', path);
+      go(a.dataset.sec, true);
+    });
+    addEventListener('popstate', () => go(map[location.pathname.replace(/\/$/, '') || '/'] || 'top', true));
+    const start = map[location.pathname.replace(/\/$/, '') || '/'];
+    if (start && start !== 'top') {
+      history.scrollRestoration = 'manual';
+      const land = () => go(start, false);
+      requestAnimationFrame(land); addEventListener('load', () => setTimeout(land, 50));
+    }
   }
 
   // copy fund code
