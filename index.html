@@ -563,6 +563,24 @@ body.menu-open .nav{box-shadow:none!important}
 /* main logo boxes: same approach, so Safari can't stretch them */
 .logos>*{position:relative}
 .roster a.li,li b a.li{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;border-bottom-color:rgba(115,0,10,.35);transition:color .2s,border-color .2s}li b a.li:hover{color:#9b1b2a;border-bottom-color:#9b1b2a}
+
+/* sponsor logos v3: sized by gift tier (MV > HAC > TT > Grace) */
+.logos{display:flex!important;flex-wrap:nowrap;justify-content:center;align-items:center!important;gap:24px 44px!important}
+.logos>*,.logos>*:nth-child(2){width:auto!important;flex:0 0 auto;transform:none!important;padding:0!important;display:flex;align-items:center;justify-content:center}
+.logos img,.logos img[src]{height:auto!important;width:auto!important;max-width:100%;object-fit:contain}
+.logos .t1{width:340px!important;height:140px!important}.logos .t1 img{max-height:120px!important;max-width:100%!important}
+.logos .t2{width:200px!important;height:140px!important}.logos .t2 img{max-height:124px!important;max-width:100%!important}
+.logos .t3{width:200px!important;height:140px!important}.logos .t3 img{max-height:52px!important;max-width:100%!important}
+.logos .t4{width:150px!important;height:140px!important}.logos .t4 img{max-height:54px!important;max-width:100%!important}
+@media(max-width:1100px){.logos{gap:24px 28px!important}.logos .t1{width:290px!important}.logos .t1 img{max-height:104px!important}.logos .t2,.logos .t3{width:170px!important}.logos .t4{width:130px!important}}
+@media(max-width:960px){.logos{gap:20px 22px!important}.logos .t1{width:250px!important}.logos .t1 img{max-height:90px!important}.logos .t2,.logos .t3{width:150px!important}.logos .t2 img{max-height:104px!important}.logos .t4{width:115px!important}}
+@media(max-width:860px){
+  .logos{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:var(--s5) var(--s4)!important}
+  .logos .t1{grid-column:1/-1;width:100%!important;height:110px!important}.logos .t1 img{max-width:78%!important;max-height:96px!important}
+  .logos .t2{grid-column:1/-1;width:100%!important;height:96px!important}.logos .t2 img{max-height:88px!important}
+  .logos .t3{grid-column:1/4;width:100%!important;height:64px!important}.logos .t3 img{max-width:94%!important;max-height:34px!important}
+  .logos .t4{grid-column:4/7;width:100%!important;height:64px!important}.logos .t4 img{max-width:76%!important;max-height:32px!important}
+}
 </style>
 </head>
 <body>
@@ -591,9 +609,9 @@ body.menu-open .nav{box-shadow:none!important}
     </div>
     <div class="goalbar rv d3" aria-label="Fundraising progress">
       <div class="row">
-        <div><div class="lbl">Pledged so far</div><div class="amt" data-count="8450">$8,450</div></div>
+        <div><div class="lbl">Pledged so far</div><div class="amt" data-count="8950">$8,950</div></div>
         <div><div class="track"><i id="heroFill"></i><span class="run" id="heroRun"><span class="dot"></span></span></div><div class="marks"><span>$0</span><span>Team to Denver · $17,000</span></div></div>
-        <div class="side"><b data-togo>$8,550</b><div class="lbl" style="margin:0">To go</div></div>
+        <div class="side"><b data-togo>$8,050</b><div class="lbl" style="margin:0">To go</div></div>
       </div>
     </div>
   </div>
@@ -601,7 +619,7 @@ body.menu-open .nav{box-shadow:none!important}
 
 <section class="stats" aria-label="At a glance"><div class="in"><div class="grid">
   <div class="stat"><b data-count="17000" data-prefix="$">$17,000</b><em class="ln"><i></i></em><span>Fundraising goal</span></div>
-  <div class="stat"><b data-count="50" data-suffix="%" id="pctStat">50%</b><em class="ln"><i></i></em><span>Funded so far</span></div>
+  <div class="stat"><b data-count="53" data-suffix="%" id="pctStat">53%</b><em class="ln"><i></i></em><span>Funded so far</span></div>
   <div class="stat"><b data-count="4">4</b><em class="ln"><i></i></em><span>Founding sponsors</span></div>
   <div class="stat"><b>Denver</b><em class="ln"><i style="transform:none"></i></em><span>Competing March 2027</span></div>
 </div></div></section>
@@ -681,16 +699,16 @@ body.menu-open .nav{box-shadow:none!important}
 <section class="sec sponsors" id="sponsors"><div class="in">
   <div class="head"><div class="eyebrow c rv">Our sponsors</div><h2 class="rv d1">Built with the support of</h2><p class="rv d2">Thank you to the companies that have already invested in our team.</p></div>
   <div class="logos rv">
-    <div><img src="/logo-grace.png" alt="Grace Construction Group"></div>
-    <div><img src="/logo-millervalentine.png" alt="Miller Valentine Construction"></div>
-    <div><img src="/logo-thompsonturner.png" alt="Thompson Turner Construction"></div>
-    <div><img src="/logo-hac.png" alt="House Architecture &amp; Construction, PLLC"></div>
+    <div class="t1"><img src="/logo-millervalentine.png" alt="Miller Valentine Construction"></div>
+    <div class="t2"><img src="/logo-hac.png" alt="House Architecture &amp; Construction, PLLC"></div>
+    <div class="t3"><img src="/logo-thompsonturner.png" alt="Thompson Turner Construction"></div>
+    <div class="t4"><img src="/logo-grace.png" alt="Grace Construction Group"></div>
   </div>
   <div class="perks">
     <div class="slide rv" aria-label="Preview of the sponsor slide in our competition deck">
       <div class="sh"><span>Gamecock Construction Management · ABC CMC 2027</span><img src="/mark.png" alt=""></div>
       <div class="st">Thank you to our <em>sponsors</em></div>
-      <div class="sl"><div><img src="/logo-grace.png" alt=""></div><div><img src="/logo-millervalentine.png" alt=""></div><div><img src="/logo-thompsonturner.png" alt=""></div><div><img src="/logo-hac.png" alt=""></div><div class="you">Your logo</div></div>
+      <div class="sl"><div><img src="/logo-millervalentine.png" alt=""></div><div><img src="/logo-hac.png" alt=""></div><div><img src="/logo-thompsonturner.png" alt=""></div><div><img src="/logo-grace.png" alt=""></div><div class="you">Your logo</div></div>
     </div>
     <div class="rv d1">
       <div class="eyebrow">Sponsorship</div>
@@ -815,7 +833,7 @@ body.menu-open .nav{box-shadow:none!important}
 <script>
 {
   // ---- Update these as pledges come in ----
-  const PLEDGED = 8450, GOAL = 17000;
+  const PLEDGED = 8950, GOAL = 17000;
 
   const pct = Math.min(1, PLEDGED / GOAL);
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
