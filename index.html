@@ -97,7 +97,7 @@ body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
 .hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5);margin-top:var(--s7)}
 .hero .call{font:500 11px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .hero .call a{display:block;font:500 14px var(--sans);letter-spacing:.02em;text-transform:none;color:#fff;text-decoration:none}
-.goalbar{position:relative;z-index:2;margin-top:var(--s9);border-top:1px solid rgba(255,255,255,.18);padding:var(--s6) 0 var(--s7)}
+.goalbar{position:relative;z-index:2;overflow-x:clip;margin-top:var(--s9);border-top:1px solid rgba(255,255,255,.18);padding:var(--s6) 0 var(--s7)}
 .goalbar .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:var(--s7)}
 .goalbar .amt{font:800 clamp(56px,6.4vw,88px)/.9 var(--serif);font-variant-numeric:tabular-nums}
 .goalbar .lbl{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:var(--s3)}
@@ -163,14 +163,22 @@ body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
 .dark{background:var(--dark);color:#fff}
 .comp .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);align-items:end;margin-bottom:var(--s8)}
 .comp .top p{color:rgba(255,255,255,.72);margin:0}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
-.tl>div{padding:var(--s6) var(--s5) var(--s6) 0;position:relative}
-.tl>div+div{padding-left:var(--s5);border-left:1px solid rgba(255,255,255,.1)}
-.tl>div::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--g2)}
-.tl>div+div::before{left:var(--s5)}
+.tlwrap{position:relative;padding-top:var(--s8)}
+.rail{position:absolute;left:0;right:0;top:var(--s8);height:2px;background:rgba(255,255,255,.14)}
+.rail i{position:absolute;inset:0;background:#d8434f;transform-origin:0 50%;transform:scaleX(0);transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.now{position:absolute;top:calc(var(--s8) - 46px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0;transition:opacity .6s 1.6s}
+.now::after{content:"";width:2px;height:22px;background:#fff}
+.tlwrap.go .now{opacity:1}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6);position:relative}
+.tl>div{position:relative;padding-top:var(--s6)}
+.tl>div::before{content:"";position:absolute;top:-8px;left:0;width:18px;height:18px;border-radius:50%;background:var(--dark);border:2px solid rgba(255,255,255,.35);transition:background .4s,border-color .4s}
+.tl>div.done::before{background:#d8434f;border-color:#d8434f}
+.tl>div.cur::before{border-color:#d8434f;box-shadow:0 0 0 6px rgba(216,67,79,.18)}
 .tl time{display:block;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gl);margin-bottom:var(--s4)}
 .tl h3{font-size:28px;margin-bottom:var(--s2)}
 .tl p{font-size:14.5px;color:rgba(255,255,255,.65);margin:0}
+.tl .st{display:inline-block;margin-top:var(--s4);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.tl .done .st{color:#d8434f}.tl .cur .st{color:#fff}
 .judged{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s7);align-items:baseline;margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid rgba(255,255,255,.16)}
 .judged .lbl{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gl)}
 .judged ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);font:600 26px/1.3 var(--serif);text-transform:uppercase}
@@ -278,9 +286,13 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   .bintro{min-height:auto;padding:var(--s7) 0}
   .bstep{min-height:58vh;padding:var(--s7) 0}
   .comp .top,.money .grid,.perks,.board .grid,.give .grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
-  .tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .tl>div:nth-child(3){padding-left:0;border-left:0}.tl>div:nth-child(3)::before{left:0}
-  .tl>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .tlwrap{padding-top:0;padding-left:32px}
+  .rail{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .rail i{transform-origin:50% 0;transform:scaleY(0)}
+  .now{display:none}
+  .tl{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .tl>div{padding-top:0}
+  .tl>div::before{left:-32px;top:0}
   .judged{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
   .logos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .terms{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
@@ -295,9 +307,6 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   .goalbar{margin-top:var(--s7);padding:var(--s5) 0 var(--s6)}
   .goalbar .side b{font-size:26px}
   .stat{padding:var(--s6) var(--s3)}
-  .tl{grid-template-columns:minmax(0,1fr)}
-  .tl>div:nth-child(n){padding:var(--s5) 0 var(--s5) var(--s5);border-left:0;border-top:1px solid rgba(255,255,255,.1);margin-top:0}
-  .tl>div:nth-child(n)::before{left:0;top:calc(var(--s5) + 6px)}
   .logos{grid-template-columns:minmax(0,1fr)}
   .logos>*{aspect-ratio:5/2}
   .ledger .row{grid-template-columns:minmax(0,1fr)}.ledger .row span{text-align:left}
@@ -324,10 +333,6 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
 .card h3{font-size:34px}
 .card svg{display:none}
 .card p{font-size:16px}
-.tl{border-top:0}
-.tl>div+div{border-left:0}
-.tl>div{border-top:1px solid rgba(255,255,255,.16)}
-.tl>div:nth-child(2){margin-top:var(--s6)}.tl>div:nth-child(3){margin-top:var(--s8)}.tl>div:nth-child(4){margin-top:var(--s9)}
 .sponsors .head{text-align:left}.sponsors .head .eyebrow.c{justify-content:flex-start}.sponsors .head .eyebrow.c::before{display:block}.sponsors .head p{margin-left:0}
 .logos{background:none;border:0;gap:var(--s8);align-items:center}
 .logos>*{background:none;aspect-ratio:auto;height:120px;padding:0}
@@ -337,7 +342,6 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
 @media(max-width:960px){
   .services .head{grid-template-columns:minmax(0,1fr)}.services .head p{justify-self:start;text-align:left}
   .card:nth-child(even){margin-top:0}
-  .tl>div:nth-child(n){margin-top:0}
   .statement p.big,.statement .tlink{margin-left:0}
 }
 @media(max-width:600px){.logos{gap:var(--s6)}.logos>*{height:56px}.logos>*:nth-child(2){transform:none}.card::before{font-size:56px}.statement .eyebrow{font-size:11px;letter-spacing:.14em}}
@@ -349,12 +353,12 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   <a class="logo" href="#top"><img src="mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
   <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a></nav>
   <a class="navgoal" href="#give" aria-label="Fundraising progress"><span><b data-pledged>$5,950</b> / $17,000</span><i></i></a>
-  <a class="btn" href="#give">Donate</a>
+  <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" aria-hidden="true">
   <a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a>
-  <a class="btn" href="#give">Donate <span class="ar">→</span></a>
+  <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate <span class="ar">→</span></a>
 </div>
 
 <section class="hero" id="top">
@@ -364,7 +368,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
       <div class="eyebrow rv">University of South Carolina</div>
       <h1 class="rv d1">Building the next generation of <em>builders.</em></h1>
       <p class="lead rv d2">Gamecock Construction Management puts USC students on jobsites, in front of industry, and this March, in competition against the best construction programs in the country.</p>
-      <div class="ctas rv d3"><a class="btn" href="#give">Support the team <span class="ar">→</span></a><a class="btn line" href="#sponsors">Become a sponsor</a></div>
+      <div class="ctas rv d3"><a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate now <span class="ar">→</span></a><a class="btn line" href="#sponsors">Become a sponsor</a></div>
     </div>
     <div class="goalbar rv d3" aria-label="Fundraising progress">
       <div class="row">
@@ -418,7 +422,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
       <div class="bstep" data-stage="2"><div class="no">Steel frame</div><h3>Software certifications</h3><p>The estimating and scheduling tools the team uses to price the project and build the schedule for the proposal.</p><span class="chip">Competition</span></div>
       <div class="bstep" data-stage="3"><div class="no">Floor slabs</div><h3>Lodging</h3><p>A place for the team to stay through convention week, from competition day to the awards.</p><span class="chip">Competition</span></div>
       <div class="bstep" data-stage="4"><div class="no">Curtain wall</div><h3>Flights to Denver</h3><p>Getting the team from Columbia to the ABC Convention in Denver for the in-person rounds.</p><span class="chip">Competition</span></div>
-      <div class="bstep" data-stage="5"><div class="no">Topped out</div><h3>The rest of the year</h3><p>Whatever's left keeps the club running: site visits, networking events and company presentations on campus.</p><span class="chip">Club operations</span><div style="margin-top:var(--s6)"><a class="btn" href="#give">Help us finish it <span class="ar">→</span></a></div></div>
+      <div class="bstep" data-stage="5"><div class="no">Topped out</div><h3>The rest of the year</h3><p>Whatever's left keeps the club running: site visits, networking events and company presentations on campus.</p><span class="chip">Club operations</span><div style="margin-top:var(--s6)"><a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Help us finish it <span class="ar">→</span></a></div></div>
     </div>
   </div>
 </section>
@@ -428,11 +432,15 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
     <div><div class="eyebrow rv">The competition</div><h2 class="rv d1">The ABC Construction Management <em>Competition</em></h2></div>
     <p class="rv d2">The flagship student event of Associated Builders and Contractors, the national construction trade association. Each school forms its own general contracting firm and competes to win a real project, chosen like a real bid on a price proposal and a technical proposal. In 2026, 30 teams competed on a 700,000-square-foot convention center hotel. In 2027 it comes to ABC Convention in Denver.</p>
   </div>
-  <div class="tl">
-    <div class="rv"><time>Jan 11 – Mar 7</time><h3>The proposal</h3><p>Done remotely. The team prices the project and writes a technical proposal proving it can build it.</p></div>
-    <div class="rv d1"><time>Mar 9 · Denver</time><h3>Competition day</h3><p>A surprise exercise set by the competition committee, finished in a single day.</p></div>
-    <div class="rv d2"><time>Mar 10 · Denver</time><h3>The interview</h3><p>Shortlisted teams present face to face to judges from ABC member companies.</p></div>
-    <div class="rv d3"><time>Mar 11 · Denver</time><h3>Awards</h3><p>The judges' debrief and the Careers in Construction Awards.</p></div>
+  <div class="tlwrap" id="tl">
+    <div class="rail"><i id="railFill"></i></div>
+    <div class="now" id="nowMark">We are here</div>
+    <div class="tl">
+      <div data-start="2027-01-11" data-end="2027-03-07"><time>Jan 11 – Mar 7</time><h3>The proposal</h3><p>Done remotely. The team prices the project and writes a technical proposal proving it can build it.</p><span class="st"></span></div>
+      <div data-start="2027-03-09" data-end="2027-03-09"><time>Mar 9 · Denver</time><h3>Competition day</h3><p>A surprise exercise set by the competition committee, finished in a single day.</p><span class="st"></span></div>
+      <div data-start="2027-03-10" data-end="2027-03-10"><time>Mar 10 · Denver</time><h3>The interview</h3><p>Shortlisted teams present face to face to judges from ABC member companies.</p><span class="st"></span></div>
+      <div data-start="2027-03-11" data-end="2027-03-11"><time>Mar 11 · Denver</time><h3>Awards</h3><p>The judges' debrief and the Careers in Construction Awards.</p><span class="st"></span></div>
+    </div>
   </div>
   <div class="judged rv"><span class="lbl">Judged on</span><ul><li>Estimating</li><li>Scheduling</li><li>Project management</li><li>Safety</li><li>Quality control</li><li>Presentation</li></ul></div>
   <p class="fine">Dates from ABC's 2027 competition page. Competitors must be undergraduates in ABC's National Student Chapter Network.</p>
@@ -483,21 +491,21 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   <div class="grid">
     <div>
       <div class="eyebrow rv">How to give</div>
-      <h2 class="rv d1">Two minutes at donate.sc.edu</h2>
+      <h2 class="rv d1">Give in two minutes</h2>
       <div class="code rv d2">
         <div class="lbl">Fund code</div>
         <div class="c">A32991</div>
-        <div class="act"><button class="btn" id="copy" type="button">Copy fund code</button><a class="btn line" href="https://donate.sc.edu">Open donate.sc.edu <span class="ar">→</span></a></div>
+        <div class="act"><button class="btn" id="copy" type="button">Copy fund code</button><a class="btn line" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate now <span class="ar">→</span></a></div>
       </div>
       <p class="sub rv d3">Gifts go to The Gamecock Construction Management Club Fund at the University of South Carolina Educational Foundation.</p>
     </div>
     <div class="rv d1">
       <ol class="how">
-        <li><div><b>Go to <a href="https://donate.sc.edu">donate.sc.edu</a></b><span>Or scan the code below with your phone camera.</span></div></li>
-        <li><div><b>Search A32991</b><span>Enter the code in the fund search box exactly as shown, then select the fund that appears.</span></div></li>
+        <li><div><b>Tap <a href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate now</a></b><span>Or scan the code below. It opens USC's giving page with our fund already selected.</span></div></li>
+        <li><div><b>Check the fund</b><span>The Gift Summary should show "(a32991) The Gamecock Construction Management Club Fund." If it doesn't, search A32991 in the fund box.</span></div></li>
         <li><div><b>Choose your amount</b><span>Complete your gift. Every dollar moves the bar at the top of this page.</span></div></li>
       </ol>
-      <div class="qr"><img src="qr.png" alt="QR code for donate.sc.edu" width="104" height="104"><div><b>Scan to give</b><span>Opens donate.sc.edu</span></div></div>
+      <div class="qr"><img src="qr.png" alt="QR code for donate.sc.edu" width="104" height="104"><div><b>Scan to give</b><span>Opens USC's giving page with our fund selected</span></div></div>
     </div>
   </div>
   <div class="terms">
@@ -511,7 +519,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
 <section class="sec cta"><div class="in">
   <div class="eyebrow c rv">Road to Denver</div>
   <h2 class="rv d1">Help us put up the <em>last floor.</em></h2>
-  <div class="row rv d2"><a class="btn" href="#give">Give now <span class="ar">→</span></a><a class="btn line" href="#contact">Sponsor the team</a></div>
+  <div class="row rv d2"><a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Give now <span class="ar">→</span></a><a class="btn line" href="#contact">Sponsor the team</a></div>
 </div></section>
 
 <footer><div class="in">
@@ -521,7 +529,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
       <p>A student organization at the University of South Carolina's Molinaroli College of Engineering and Computing.</p>
     </div>
     <div><h4>Navigate</h4><ul><li><a href="#about">About</a></li><li><a href="#what">What we do</a></li><li><a href="#build">The build</a></li><li><a href="#competition">Competition</a></li><li><a href="#sponsors">Sponsors</a></li></ul></div>
-    <div><h4>Give</h4><ul><li><a href="https://donate.sc.edu">donate.sc.edu</a></li><li>Fund code A32991</li><li><a href="#give">How to give</a></li><li><a href="#contact">Sponsor the team</a></li></ul></div>
+    <div><h4>Give</h4><ul><li><a href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate online</a></li><li>Fund code A32991</li><li><a href="#give">How to give</a></li><li><a href="#contact">Sponsor the team</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:mluca@email.sc.edu">mluca@email.sc.edu</a></li><li><a href="mailto:resvanis@email.sc.edu">resvanis@email.sc.edu</a></li><li><a href="mailto:rosenjm@email.sc.edu">rosenjm@email.sc.edu</a></li><li>300 Main Street, Columbia, SC</li></ul></div>
   </div>
   <div class="bot"><span>© 2026 Gamecock Construction Management</span><span>University of South Carolina</span></div>
@@ -607,6 +615,45 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onNav(); build(); }); };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
   onNav(); build();
+
+
+  // competition timeline: dots, rail and marker follow today's date
+  {
+    const wrap = document.getElementById('tl'), items = [...wrap.querySelectorAll('.tl>div')];
+    const fill = document.getElementById('railFill'), now = document.getElementById('nowMark');
+    const day = 864e5, today = new Date(); today.setHours(0, 0, 0, 0);
+    const d = v => new Date(v + 'T00:00:00');
+    let progress = 0; // 0 = before step 1, 4 = all done; fractions = partway through a step
+    items.forEach((el, i) => {
+      const a = d(el.dataset.start), b = d(el.dataset.end), st = el.querySelector('.st');
+      if (today > b) { el.classList.add('done'); st.textContent = 'Complete'; progress = i + 1; }
+      else if (today >= a) { el.classList.add('cur'); st.textContent = 'In progress'; progress = i + (b > a ? (today - a) / (b - a) : .5); }
+      else { const n = Math.round((a - today) / day); st.textContent = n === 1 ? 'Tomorrow' : 'In ' + n + ' days'; }
+    });
+    const frac = Math.min(1, progress / items.length);
+    const vertical = () => innerWidth <= 960;
+    const place = () => {
+      if (vertical()) return;
+      const r = wrap.getBoundingClientRect();
+      let x;
+      if (progress === 0) x = 9;
+      else if (frac >= 1) x = r.width;
+      else {
+        const k = Math.floor(progress), cell = items[k].getBoundingClientRect();
+        x = cell.left - r.left + 9 + (progress - k) * cell.width;
+      }
+      now.style.left = x + 'px';
+      now.textContent = progress === 0 ? 'Today · preparing' : frac >= 1 ? 'Season complete' : 'We are here';
+    };
+    place(); addEventListener('resize', place);
+    const io2 = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      wrap.classList.add('go');
+      fill.style.transform = (vertical() ? 'scaleY(' : 'scaleX(') + frac + ')';
+      io2.disconnect();
+    }, { threshold: .3 });
+    io2.observe(wrap);
+  }
 
   // copy fund code
   const toast = document.getElementById('toast');
