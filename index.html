@@ -533,6 +533,13 @@ body.menu-open .nav{box-shadow:none!important}
 .scene img:not(:first-child){clip-path:none!important}
 .scan{top:0!important;will-change:transform,opacity}
 @media(max-width:960px){.bstep{min-height:62vh!important}}
+
+/* four sponsors */
+.logos{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.logos img[src*="hac"]{height:84px}
+.slide .sl{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:960px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.logos{grid-template-columns:minmax(0,1fr)!important}.logos img[src*="hac"]{height:64px}}
 </style>
 </head>
 <body>
@@ -561,9 +568,9 @@ body.menu-open .nav{box-shadow:none!important}
     </div>
     <div class="goalbar rv d3" aria-label="Fundraising progress">
       <div class="row">
-        <div><div class="lbl">Pledged so far</div><div class="amt" data-count="5950">$5,950</div></div>
+        <div><div class="lbl">Pledged so far</div><div class="amt" data-count="8450">$8,450</div></div>
         <div><div class="track"><i id="heroFill"></i><span class="run" id="heroRun"><span class="dot"></span></span></div><div class="marks"><span>$0</span><span>Team to Denver · $17,000</span></div></div>
-        <div class="side"><b data-togo>$11,050</b><div class="lbl" style="margin:0">To go</div></div>
+        <div class="side"><b data-togo>$8,550</b><div class="lbl" style="margin:0">To go</div></div>
       </div>
     </div>
   </div>
@@ -571,8 +578,8 @@ body.menu-open .nav{box-shadow:none!important}
 
 <section class="stats" aria-label="At a glance"><div class="in"><div class="grid">
   <div class="stat"><b data-count="17000" data-prefix="$">$17,000</b><em class="ln"><i></i></em><span>Fundraising goal</span></div>
-  <div class="stat"><b data-count="35" data-suffix="%" id="pctStat">35%</b><em class="ln"><i></i></em><span>Funded so far</span></div>
-  <div class="stat"><b data-count="3">3</b><em class="ln"><i></i></em><span>Founding sponsors</span></div>
+  <div class="stat"><b data-count="50" data-suffix="%" id="pctStat">50%</b><em class="ln"><i></i></em><span>Funded so far</span></div>
+  <div class="stat"><b data-count="4">4</b><em class="ln"><i></i></em><span>Founding sponsors</span></div>
   <div class="stat"><b>Denver</b><em class="ln"><i style="transform:none"></i></em><span>Competing March 2027</span></div>
 </div></div></section>
 
@@ -654,12 +661,13 @@ body.menu-open .nav{box-shadow:none!important}
     <div><img src="/logo-grace.png" alt="Grace Construction Group"></div>
     <div><img src="/logo-millervalentine.png" alt="Miller Valentine Construction"></div>
     <div><img src="/logo-thompsonturner.png" alt="Thompson Turner Construction"></div>
+    <div><img src="/logo-hac.png" alt="House Architecture &amp; Construction, PLLC"></div>
   </div>
   <div class="perks">
     <div class="slide rv" aria-label="Preview of the sponsor slide in our competition deck">
       <div class="sh"><span>Gamecock Construction Management · ABC CMC 2027</span><img src="/mark.png" alt=""></div>
       <div class="st">Thank you to our <em>sponsors</em></div>
-      <div class="sl"><div><img src="/logo-grace.png" alt=""></div><div><img src="/logo-millervalentine.png" alt=""></div><div><img src="/logo-thompsonturner.png" alt=""></div><div class="you">Your logo</div></div>
+      <div class="sl"><div><img src="/logo-grace.png" alt=""></div><div><img src="/logo-millervalentine.png" alt=""></div><div><img src="/logo-thompsonturner.png" alt=""></div><div><img src="/logo-hac.png" alt=""></div><div class="you">Your logo</div></div>
     </div>
     <div class="rv d1">
       <div class="eyebrow">Sponsorship</div>
@@ -784,15 +792,15 @@ body.menu-open .nav{box-shadow:none!important}
 <script>
 {
   // ---- Update these as pledges come in ----
-  const PLEDGED = 5950, GOAL = 17000;
+  const PLEDGED = 8450, GOAL = 17000;
 
   const pct = Math.min(1, PLEDGED / GOAL);
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-pledged]').forEach(e => e.textContent = fmt(PLEDGED));
   document.querySelectorAll('[data-togo]').forEach(e => e.textContent = fmt(GOAL - PLEDGED));
-  document.querySelector('.goalbar [data-count]').dataset.count = PLEDGED;
-  const ps = document.getElementById('pctStat'); ps.dataset.count = Math.round(pct * 100);
+  const heroAmt = document.querySelector('.goalbar [data-count]'); heroAmt.dataset.count = PLEDGED; heroAmt.textContent = fmt(PLEDGED);
+  const ps = document.getElementById('pctStat'); ps.dataset.count = Math.round(pct * 100); ps.textContent = Math.round(pct * 100) + '%';
   const heroFill = document.getElementById('heroFill');
   const ease = k => 1 - Math.pow(1 - k, 4); // fast start, long soft landing
 
