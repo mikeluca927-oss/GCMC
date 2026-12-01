@@ -553,6 +553,15 @@ body.menu-open .nav{box-shadow:none!important}
 @media(max-width:600px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--s5) var(--s4)!important}
   .logos>*,.logos>*:nth-child(2){height:64px!important}
   .logos img[src*="grace"]{max-height:38px}.logos img[src*="millervalentine"]{max-height:44px}.logos img[src*="thompsonturner"]{max-height:28px}.logos img[src*="hac"]{max-height:60px}}
+
+/* slide tiles: fixed identical boxes in every browser (Safari-safe) */
+.slide .sl>div{position:relative!important;display:block!important;aspect-ratio:16/9;height:auto!important;min-height:0;overflow:hidden;padding:0!important}
+.slide .sl>div img{position:absolute;inset:14% 10%;width:80%;height:72%;max-width:none;max-height:none;object-fit:contain}
+.slide .sl>div img[src*="hac"]{inset:8% 22%;width:56%;height:84%}
+.slide .sl>div img[src*="thompsonturner"]{inset:22% 6%;width:88%;height:56%}
+.slide .sl .you{display:flex!important;align-items:center;justify-content:center}
+/* main logo boxes: same approach, so Safari can't stretch them */
+.logos>*{position:relative}
 </style>
 </head>
 <body>
