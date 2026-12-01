@@ -418,6 +418,19 @@ footer .logo{white-space:normal;align-items:flex-start}
 .nav .logo{margin-right:auto;padding-right:var(--s7)}
 @media(max-width:1360px){.links{gap:var(--s4);font-size:12px;letter-spacing:.1em}}
 @media(max-width:1200px){.links,.nav .btn{display:none}.burger{display:block}}
+
+.join{background:var(--g);color:#fff;padding:var(--s8) 0}
+.join .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);align-items:center}
+.join .eyebrow{color:rgba(255,255,255,.75)}
+.join h2 em{color:#fff;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.join p{margin:var(--s4) 0 0;color:rgba(255,255,255,.8);max-width:46ch}
+.jlinks{display:grid;gap:var(--s3)}
+.jlinks a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s4);padding:var(--s5) var(--s6);background:#fff;color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.jlinks .t{grid-column:1;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--g2);margin-bottom:6px}
+.jlinks b{grid-column:1;font:700 28px/1 var(--serif);text-transform:uppercase}
+.jlinks i{grid-column:2;grid-row:1/3;font-style:normal;font:700 28px/1 var(--sans);color:var(--g);transition:transform .2s}
+.jlinks a:hover{background:var(--ink);color:#fff}.jlinks a:hover .t,.jlinks a:hover i{color:#fff}.jlinks a:hover i{transform:translateX(4px)}
+@media(max-width:960px){.join .in{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.jlinks a{padding:var(--s4) var(--s5)}.jlinks b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -430,7 +443,7 @@ footer .logo{white-space:normal;align-items:flex-start}
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" aria-hidden="true">
-  <a href="/about" data-sec="about">About</a><a href="/the-build" data-sec="build">The Build</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get involved</a><a href="/contact" data-sec="contact">Contact</a>
+  <a href="/about" data-sec="about">About</a><a href="/the-build" data-sec="build">The Build</a><a href="/competition" data-sec="competition">Competition</a><a href="/sponsors" data-sec="sponsors">Sponsors</a><a href="/get-involved" data-sec="involved">Get involved</a><a href="/join" data-sec="join">Join the club</a><a href="/contact" data-sec="contact">Contact</a>
   <a class="btn" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate <span class="ar">→</span></a>
 </div>
 
@@ -473,6 +486,18 @@ footer .logo{white-space:normal;align-items:flex-start}
     <div class="card rv d1"><svg viewBox="0 0 36 36"><rect x="5" y="6" width="26" height="17"/><path d="M18 23v6M12 29h12M10 18l5-5 3 3 7-7"/></svg><span class="k">On campus</span><h3>Company presentations</h3><p>Firms come to campus to walk us through their projects, how they work, and what they look for when they hire.</p></div>
     <div class="card rv"><svg viewBox="0 0 36 36"><circle cx="12" cy="12" r="4.5"/><circle cx="24" cy="12" r="4.5"/><path d="M3 30c0-5 4-8.5 9-8.5s9 3.5 9 8.5M15 30c0-5 4-8.5 9-8.5s9 3.5 9 8.5"/></svg><span class="k">Industry</span><h3>Networking</h3><p>Members meet the contractors, project managers and alumni behind the industry, from a first conversation to an internship.</p></div>
     <div class="card rv d1"><svg viewBox="0 0 36 36"><path d="M12 5h12v9a6 6 0 0 1-12 0zM12 8H7v2a5 5 0 0 0 5 5M24 8h5v2a5 5 0 0 1-5 5M18 20v4M12 31h12M14 24h8v7h-8z"/></svg><span class="k">National</span><h3>The ABC competition</h3><p>A team represents USC at the ABC Construction Management Competition, bidding a real project against schools from across the country.</p></div>
+  </div>
+</div></section>
+
+<section class="join" id="join"><div class="in">
+  <div class="jcopy rv">
+    <div class="eyebrow">USC students</div>
+    <h2>Join the <em>club</em></h2>
+    <p>Interested in construction? Join the GroupMe to hear about meetings, site visits and company events, and register on Garnet Gate to become a member.</p>
+  </div>
+  <div class="jlinks rv d1">
+    <a href="https://groupme.com/join_group/117891221/dtpdryfH" target="_blank" rel="noopener"><span class="t">GroupMe</span><b>Join the group chat</b><i>→</i></a>
+    <a href="https://garnetgate.sa.sc.edu/organization/abcconstructionmanagementteam" target="_blank" rel="noopener"><span class="t">Garnet Gate</span><b>Become a member</b><i>→</i></a>
   </div>
 </div></section>
 
@@ -643,7 +668,7 @@ footer .logo{white-space:normal;align-items:flex-start}
       <a class="logo" href="/" data-sec="top"><img src="/mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
       <p>A student organization at the University of South Carolina's Molinaroli College of Engineering and Computing.</p>
     </div>
-    <div><h4>Navigate</h4><ul><li><a href="/about" data-sec="about">About</a></li><li><a href="/what-we-do" data-sec="what">What we do</a></li><li><a href="/the-build" data-sec="build">The build</a></li><li><a href="/competition" data-sec="competition">Competition</a></li><li><a href="/sponsors" data-sec="sponsors">Sponsors</a></li><li><a href="/get-involved" data-sec="involved">Get involved</a></li></ul></div>
+    <div><h4>Navigate</h4><ul><li><a href="/about" data-sec="about">About</a></li><li><a href="/what-we-do" data-sec="what">What we do</a></li><li><a href="/the-build" data-sec="build">The build</a></li><li><a href="/competition" data-sec="competition">Competition</a></li><li><a href="/sponsors" data-sec="sponsors">Sponsors</a></li><li><a href="/get-involved" data-sec="involved">Get involved</a></li><li><a href="/join" data-sec="join">Join the club</a></li></ul></div>
     <div><h4>Give</h4><ul><li><a href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate online</a></li><li>Fund code A32991</li><li><a href="/give" data-sec="give">How to give</a></li><li><a href="/contact" data-sec="contact">Sponsor the team</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:mluca@email.sc.edu">mluca@email.sc.edu</a></li><li><a href="mailto:resvanis@email.sc.edu">resvanis@email.sc.edu</a></li><li><a href="mailto:rosenjm@email.sc.edu">rosenjm@email.sc.edu</a></li><li>300 Main Street, Columbia, SC</li></ul></div>
   </div>
@@ -773,7 +798,7 @@ footer .logo{white-space:normal;align-items:flex-start}
 
   // clean URLs: /about, /competition ... scroll to the matching section
   {
-    const map = {"/": "top", "/about": "about", "/what-we-do": "what", "/the-build": "build", "/competition": "competition", "/sponsors": "sponsors", "/get-involved": "involved", "/contact": "contact", "/give": "give"};
+    const map = {"/": "top", "/about": "about", "/what-we-do": "what", "/the-build": "build", "/competition": "competition", "/sponsors": "sponsors", "/get-involved": "involved", "/contact": "contact", "/give": "give", "/join": "join"};
     const go = (sec, smooth) => {
       const el = document.getElementById(sec);
       if (!el) return;

@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/(about|what-we-do|the-build|competition|sponsors|get-involved|contact|give)",
+      "source": "/(about|what-we-do|the-build|competition|sponsors|get-involved|contact|give|join)",
       "destination": "/index.html"
     }
   ],
