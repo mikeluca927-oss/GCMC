@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamecock CM | Support the Team</title>
+<meta name="description" content="Gamecock Construction Management at the University of South Carolina. Help send our team to the ABC Construction Management Competition in Denver.">
+
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+/* VOICE: a serious student org pitching contractors; built like a real firm's site (HAC as the bar)
+   IDEA: the fundraiser is a building going up; the crane section shows each gift's layer
+   PICTURE: full-bleed board photo hero; a pinned, scroll-built crane scene in the middle of the page
+   COLOUR and TYPE: off-white, near-black bands, USC garnet as the only accent; Cormorant Garamond + Inter
+   LAYOUT: sticky nav, hero with live total, stats band, statement, services grid, build section, competition, sponsors, board, give, footer */
+:root{color-scheme:light;
+--paper:#faf9f7;--paper2:#f3f1ee;--ink:#1b1a19;--ink2:#4b4844;--mute:#86817b;--line:#e4e0db;--dark:#1c1b1a;--dark2:#252321;
+--g:#73000a;--g2:#9b1b2a;--gl:#c9a3a8;--stone:#efe6df;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+--serif:"Barlow Condensed","Arial Narrow",sans-serif;--sans:Barlow,system-ui,sans-serif;--nav:76px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:.96;text-wrap:balance;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(54px,7vw,104px)}
+h2{font-size:clamp(40px,5vw,68px)}
+h3{font-size:26px;line-height:1.05;font-weight:600}
+h1 em,h2 em{font-style:normal;color:var(--g2)}
+.dark h2 em{color:#d8434f}.hero h1 em{color:#e0414e}
+p{margin:0 0 var(--s4)}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+.in{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.sec{padding:var(--s10) 0}
+.eyebrow{display:flex;align-items:center;gap:var(--s4);font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g2);margin-bottom:var(--s5)}
+.eyebrow::before{content:"";width:40px;height:1px;background:currentColor}
+.eyebrow.c{justify-content:center}.eyebrow.c::before{display:none}
+.dark .eyebrow,.hero .eyebrow{color:var(--gl)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s3);min-height:52px;padding:0 var(--s6);background:var(--g);color:#fff;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--g);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.btn:hover{background:var(--g2);border-color:var(--g2)}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.dark .btn.line:hover,.hero .btn.line:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.tlink{display:inline-flex;align-items:center;gap:var(--s2);font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--g2);padding-bottom:6px;border-bottom:1px solid currentColor}
+.tlink:hover{color:var(--ink)}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in-view{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);transition:background .35s,box-shadow .35s,color .35s;color:#fff}
+.nav.solid{background:rgba(250,249,247,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.nav .in{display:flex;align-items:center;gap:var(--s6);height:100%;max-width:1320px}
+.logo{display:flex;align-items:center;gap:var(--s3);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo img{width:46px;height:46px;object-fit:contain}
+.logo b{display:block;font:800 21px/1 var(--serif);letter-spacing:.06em;text-transform:uppercase}
+.logo small{display:block;font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:6px}
+.links{display:flex;gap:var(--s5);font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.links a{text-decoration:none;padding:var(--s2) 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .3s}
+.links a:hover::after{right:0}
+.navgoal{display:flex;flex-direction:column;gap:6px;padding-left:var(--s6);border-left:1px solid currentColor;border-color:rgba(127,127,127,.35);text-decoration:none;min-width:150px}
+.navgoal span{font:500 12px/1 var(--sans);letter-spacing:.04em;white-space:nowrap}
+.navgoal span b{font-weight:600}
+.navgoal i{display:block;height:3px;background:rgba(127,127,127,.3);position:relative}
+.navgoal i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--g2)}
+.nav .btn{min-height:44px;padding:0 var(--s5)}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+.burger span{display:block;width:24px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .3s,opacity .3s}
+.menu{position:fixed;inset:0;z-index:49;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:var(--s9) max(6vw,24px) var(--s7);opacity:0;pointer-events:none;transition:opacity .35s}
+.menu.open{opacity:1;pointer-events:auto}
+.menu a{font:700 44px/1.15 var(--serif);text-transform:uppercase;text-decoration:none;padding:var(--s1) 0}
+.menu .btn{margin-top:var(--s6);font-size:12px;align-self:flex-start}
+body.menu-open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#111;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.08);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero{background:#01050e}.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(1,5,14,.85) 0%,rgba(1,5,14,.55) 40%,rgba(1,5,14,0) 65%),linear-gradient(0deg,rgba(1,5,14,.95) 0%,rgba(1,5,14,0) 42%)}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1320px}
+.hero .copy{max-width:600px;padding-top:calc(var(--nav) + var(--s8))}
+.hero p.lead{font-size:18px;color:rgba(255,255,255,.82);max-width:520px;margin-top:var(--s5)}
+.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5);margin-top:var(--s7)}
+.hero .call{font:500 11px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hero .call a{display:block;font:500 14px var(--sans);letter-spacing:.02em;text-transform:none;color:#fff;text-decoration:none}
+.goalbar{position:relative;z-index:2;margin-top:var(--s9);border-top:1px solid rgba(255,255,255,.18);padding:var(--s6) 0 var(--s7)}
+.goalbar .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:var(--s7)}
+.goalbar .amt{font:800 clamp(56px,6.4vw,88px)/.9 var(--serif)}
+.goalbar .lbl{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:var(--s3)}
+.goalbar .track{height:6px;background:rgba(255,255,255,.18);position:relative;margin-bottom:var(--s3)}
+.goalbar .track i{position:absolute;inset:0 auto 0 0;width:0;background:var(--g2)}
+.goalbar .track i::after{content:"";position:absolute;right:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:#fff;border:3px solid var(--g2);border-radius:50%}
+.goalbar .marks{display:flex;justify-content:space-between;font:500 11px/1 var(--sans);letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.goalbar .side{text-align:right}
+.goalbar .side b{display:block;font:700 38px/1 var(--serif);margin-bottom:var(--s2)}
+
+/* stats */
+.stats{background:#01050e;color:#fff}
+.stats .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{text-align:center;padding:var(--s8) var(--s4)}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.12)}
+.stat b{display:block;font:700 clamp(48px,5.4vw,72px)/1 var(--serif)}
+.stat .ln{display:block;width:64px;height:2px;margin:var(--s4) auto 0;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.stat .ln i{position:absolute;inset:0 auto 0 0;width:0;background:#d8434f}
+.stat span{display:block;margin-top:var(--s3);font:500 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gl)}
+
+/* statement */
+.statement{text-align:center}
+.statement p.big{font:500 clamp(22px,2.2vw,28px)/1.5 var(--sans);color:var(--ink2);max-width:860px;margin:0 auto var(--s7)}
+
+/* services */
+.services{background:var(--paper2)}
+.head{text-align:center;margin-bottom:var(--s8)}
+.head p{color:var(--ink2);max-width:560px;margin:var(--s4) auto 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--paper)}
+.card{padding:var(--s7) var(--s7) var(--s7);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
+.card:hover{background:#fff}
+.card svg{width:36px;height:36px;stroke:var(--g2);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:var(--s5)}
+.card h3{margin-bottom:var(--s3)}
+.card p{color:var(--ink2);font-size:15px;max-width:44ch;margin:0}
+.card .k{display:block;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:var(--s3)}
+
+/* build */
+.build{background:var(--stone)}
+.build .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);max-width:1320px;margin:0 auto;padding:0 max(5vw,20px)}
+.pin{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));display:flex;flex-direction:column;justify-content:center;align-self:start}
+.scene{position:relative;width:100%;aspect-ratio:1600/1195}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene img:not(:first-child){clip-path:inset(100% 0 0 0)}
+.scan{position:absolute;left:28%;right:6%;height:1px;background:var(--g2);opacity:0;pointer-events:none}
+.scan::before{content:"";position:absolute;left:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:var(--g2)}
+.scenecap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid rgba(27,26,25,.14)}
+.scenecap .nm{font:700 26px/1 var(--serif);text-transform:uppercase;letter-spacing:.02em}
+.scenecap .pos{display:flex;gap:6px}
+.scenecap .pos i{width:28px;height:2px;background:rgba(27,26,25,.15);transition:background .4s}
+.scenecap .pos i.on{background:var(--g2)}
+.bsteps{padding:var(--s9) 0}
+.bintro{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.bintro p{color:var(--ink2);margin-top:var(--s5)}
+.bstep{min-height:80vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(27,26,25,.12);padding:var(--s8) 0}
+.bstep .no{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g2);margin-bottom:var(--s4)}
+.bstep h3{font-size:clamp(30px,3vw,40px);margin-bottom:var(--s4)}
+.bstep p{color:var(--ink2);margin:0;max-width:42ch}
+.bstep .chip{margin-top:var(--s5);display:inline-flex;align-items:center;gap:var(--s3);font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.bstep .chip::before{content:"";width:8px;height:8px;background:var(--g2)}
+
+/* competition */
+.dark{background:var(--dark);color:#fff}
+.comp .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);align-items:end;margin-bottom:var(--s8)}
+.comp .top p{color:rgba(255,255,255,.72);margin:0}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
+.tl>div{padding:var(--s6) var(--s5) var(--s6) 0;position:relative}
+.tl>div+div{padding-left:var(--s5);border-left:1px solid rgba(255,255,255,.1)}
+.tl>div::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--g2)}
+.tl>div+div::before{left:var(--s5)}
+.tl time{display:block;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gl);margin-bottom:var(--s4)}
+.tl h3{font-size:28px;margin-bottom:var(--s2)}
+.tl p{font-size:14.5px;color:rgba(255,255,255,.65);margin:0}
+.judged{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s7);align-items:baseline;margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid rgba(255,255,255,.16)}
+.judged .lbl{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gl)}
+.judged ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);font:600 26px/1.3 var(--serif);text-transform:uppercase}
+.fine{font-size:12.5px;color:rgba(255,255,255,.45);margin-top:var(--s6)}
+
+/* money */
+.money .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8);align-items:start}
+.money p{color:var(--ink2)}
+.ledger{border-top:1px solid var(--ink)}
+.ledger .grp{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g2);padding:var(--s6) 0 var(--s3)}
+.ledger .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ledger .row b{font:600 24px/1.2 var(--serif);text-transform:uppercase}
+.ledger .row span{font-size:14px;color:var(--mute);text-align:right}
+.ledger .minor b{font-size:20px;color:var(--ink2)}
+
+/* sponsors */
+.sponsors{background:var(--paper2)}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.logos>*{background:#fff;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:12% 14%;transition:background .3s}
+.logos img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .4s}
+.logos>*:hover img{transform:scale(1.04)}
+.perks{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s8);align-items:center;margin-top:var(--s9)}
+.slide{aspect-ratio:16/9;background:var(--dark);color:#fff;padding:5.5% 6%;display:flex;flex-direction:column;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
+.slide .sh{display:flex;justify-content:space-between;align-items:center;font:500 clamp(7px,.8vw,10px)/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.slide .sh img{width:clamp(18px,2.2vw,30px)}
+.slide .st{font:800 clamp(20px,2.6vw,34px)/1 var(--serif);text-transform:uppercase;margin:auto 0 5%}
+.slide .st em{color:var(--gl)}
+.slide .sl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3%}
+.slide .sl>div{background:#fff;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:9%}
+.slide .sl img{max-width:100%;max-height:100%}
+.slide .sl .you{background:transparent;border:1px dashed rgba(255,255,255,.35);font:500 clamp(6px,.7vw,9px)/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);text-align:center}
+.perks ul{list-style:none;margin:var(--s5) 0 var(--s6);padding:0;border-top:1px solid var(--line)}
+.perks li{padding:var(--s4) 0;border-bottom:1px solid var(--line);color:var(--ink2);display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--s3)}
+.perks li::before{content:"";width:8px;height:8px;background:var(--g2);margin-top:9px}
+
+/* board */
+.board .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:center}
+.board figure{margin:0;position:relative}
+.board figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 65%}
+.board figure figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:var(--s3) var(--s5) 0 0;font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.board p{color:var(--ink2)}
+.people{margin-top:var(--s6);border-top:1px solid var(--line)}
+.people a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s}
+.people a:hover{padding-left:var(--s2)}
+.people b{font:600 24px/1.2 var(--serif);text-transform:uppercase}
+.people span{font-size:13.5px;color:var(--g2);overflow-wrap:anywhere}
+
+/* give */
+.give{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.give .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s9);align-items:start}
+.give .eyebrow{color:rgba(255,255,255,.75)}
+.code{margin:var(--s7) 0 var(--s5)}
+.code .lbl{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:var(--s3)}
+.code .c{font:800 clamp(96px,13vw,176px)/.8 var(--serif);letter-spacing:.01em}
+.code .act{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.code .btn{background:#fff;color:var(--g);border-color:#fff}.code .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.code .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.code .btn.line:hover{background:#fff;color:var(--g)}
+.give .sub{color:rgba(255,255,255,.72);max-width:46ch;font-size:15px}
+.how{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid rgba(255,255,255,.25)}
+.how li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--s3);padding:var(--s5) 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.how li::before{content:counter(s,decimal-leading-zero);font:700 30px/1 var(--serif);color:rgba(255,255,255,.55)}
+.how b{display:block;font:600 24px/1.2 var(--serif);text-transform:uppercase;margin-bottom:var(--s1)}
+.how span{font-size:14.5px;color:rgba(255,255,255,.72)}
+.how a{color:#fff}
+.qr{display:flex;align-items:center;gap:var(--s5);margin-top:var(--s6);background:#fff;color:var(--ink);padding:var(--s4)}
+.qr img{width:104px;height:104px}
+.qr b{display:block;font:700 24px/1.1 var(--serif);text-transform:uppercase}.qr span{font-size:13.5px;color:var(--mute)}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);margin-top:var(--s9)}
+.terms div{border-top:1px solid rgba(255,255,255,.4);padding-top:var(--s4);font-size:14.5px;color:rgba(255,255,255,.75)}
+.terms b{display:block;font:600 24px/1.2 var(--serif);text-transform:uppercase;color:#fff;margin-bottom:var(--s2)}
+.legal{font-size:12px;color:rgba(255,255,255,.5);margin:var(--s6) 0 0;max-width:92ch}
+
+/* cta + footer */
+.cta{text-align:center;background:var(--paper)}
+.cta h2{max-width:780px;margin:0 auto}
+.cta .row{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s7)}
+footer{background:var(--dark);color:rgba(255,255,255,.65);font-size:14.5px}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:var(--s7);padding:var(--s9) 0 var(--s8)}
+footer .logo{color:#fff;margin:0 0 var(--s5)}
+footer h4{font:700 18px/1 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:0 0 var(--s5)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:var(--s3)}
+footer a{text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
+footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);border-top:1px solid rgba(255,255,255,.1);padding:var(--s5) 0;font-size:12.5px;color:rgba(255,255,255,.4)}
+.toast{position:fixed;left:50%;bottom:var(--s5);transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:var(--s3) var(--s5);font-size:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media(max-width:1280px){.navgoal{display:none}}
+@media(max-width:960px){
+  :root{--nav:68px}
+  .links,.nav .btn{display:none}
+  .burger{display:block}
+  .sec{padding:var(--s9) 0}
+  .goalbar .row{grid-template-columns:minmax(0,1fr) auto;gap:var(--s4) var(--s5)}
+  .goalbar .row>div:nth-child(2){grid-column:1/-1;grid-row:2}
+  .stats .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .card{padding:var(--s6) var(--s5)}
+  .build .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+  .pin{height:auto;z-index:3;background:var(--stone);padding:var(--s3) 20px var(--s4);border-bottom:1px solid rgba(27,26,25,.1)}
+  .scenecap{margin-top:var(--s2);padding-top:var(--s2)}.scenecap .nm{font-size:20px}.scenecap .pos i{width:16px}
+  .bsteps{padding:0 20px var(--s8)}
+  .bintro{min-height:auto;padding:var(--s7) 0}
+  .bstep{min-height:58vh;padding:var(--s7) 0}
+  .comp .top,.money .grid,.perks,.board .grid,.give .grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tl>div:nth-child(3){padding-left:0;border-left:0}.tl>div:nth-child(3)::before{left:0}
+  .tl>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .judged{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .logos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .terms{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  footer .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer .grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .logo small{font-size:9.5px;letter-spacing:.14em}.logo b{font-size:19px}.logo img{width:38px;height:38px}.logo{gap:10px}
+    .hero .bg{object-position:74% 50%}
+  .hero::before{background:linear-gradient(180deg,rgba(1,5,14,.2) 0%,rgba(1,5,14,.55) 40%,rgba(1,5,14,.92) 70%,#01050e 100%)}
+  .hero .copy{padding-top:30vh}
+  .goalbar{margin-top:var(--s7);padding:var(--s5) 0 var(--s6)}
+  .goalbar .side b{font-size:26px}
+  .stat{padding:var(--s6) var(--s3)}
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .tl>div:nth-child(n){padding:var(--s5) 0 var(--s5) var(--s5);border-left:0;border-top:1px solid rgba(255,255,255,.1);margin-top:0}
+  .tl>div:nth-child(n)::before{left:0;top:calc(var(--s5) + 6px)}
+  .logos{grid-template-columns:minmax(0,1fr)}
+  .logos>*{aspect-ratio:5/2}
+  .ledger .row{grid-template-columns:minmax(0,1fr)}.ledger .row span{text-align:left}
+  .qr img{width:84px;height:84px}
+  footer .grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---- freeform pass: no boxes, staggered, open ---- */
+.stat+.stat{border-left:0}
+.stats .grid{gap:var(--s5)}
+.statement{text-align:left}
+.statement .eyebrow.c{justify-content:flex-start}.statement .eyebrow.c::before{display:block}
+.statement p.big{margin:0 0 var(--s7) 8%;max-width:900px;font-size:clamp(24px,2.6vw,34px);line-height:1.4;color:var(--ink)}
+.statement .tlink{margin-left:8%}
+.services .head{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7);align-items:end}
+.services .head .eyebrow.c{justify-content:flex-start;grid-column:1/-1;margin-bottom:0}.services .head .eyebrow.c::before{display:block}
+.services .head p{margin:0;justify-self:end;text-align:right}
+.cards{border:0;background:none;gap:var(--s8) var(--s9)}
+.card{border:0;padding:0;background:none;position:relative}
+.card:hover{background:none}
+.card:nth-child(even){margin-top:var(--s9)}
+.card::before{content:counter(c,decimal-leading-zero);counter-increment:c;display:block;font:800 72px/.8 var(--serif);color:rgba(115,0,10,.16);margin-bottom:var(--s4)}
+.cards{counter-reset:c}
+.card h3{font-size:34px}
+.card svg{display:none}
+.card p{font-size:16px}
+.tl{border-top:0}
+.tl>div+div{border-left:0}
+.tl>div{border-top:1px solid rgba(255,255,255,.16)}
+.tl>div:nth-child(2){margin-top:var(--s6)}.tl>div:nth-child(3){margin-top:var(--s8)}.tl>div:nth-child(4){margin-top:var(--s9)}
+.sponsors .head{text-align:left}.sponsors .head .eyebrow.c{justify-content:flex-start}.sponsors .head .eyebrow.c::before{display:block}.sponsors .head p{margin-left:0}
+.logos{background:none;border:0;gap:var(--s8);align-items:center}
+.logos>*{background:none;aspect-ratio:auto;height:120px;padding:0}
+.logos>*:nth-child(2){transform:translateY(32px)}
+.ledger .row{border-bottom:0}
+.people a{border-bottom:0}.people{border-top:0}
+@media(max-width:960px){
+  .services .head{grid-template-columns:minmax(0,1fr)}.services .head p{justify-self:start;text-align:left}
+  .card:nth-child(even){margin-top:0}
+  .tl>div:nth-child(n){margin-top:0}
+  .statement p.big,.statement .tlink{margin-left:0}
+}
+@media(max-width:600px){.logos{gap:var(--s6)}.logos>*{height:56px}.logos>*:nth-child(2){transform:none}.card::before{font-size:56px}.statement .eyebrow{font-size:11px;letter-spacing:.14em}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="#top"><img src="mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
+  <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a></nav>
+  <a class="navgoal" href="#give" aria-label="Fundraising progress"><span><b data-pledged>$5,950</b> / $17,000</span><i></i></a>
+  <a class="btn" href="#give">Donate</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="#about">About</a><a href="#build">The Build</a><a href="#competition">Competition</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a>
+  <a class="btn" href="#give">Donate <span class="ar">→</span></a>
+</div>
+
+<section class="hero" id="top">
+  <img class="bg" src="hero.jpg" alt="">
+  <div class="in">
+    <div class="copy">
+      <div class="eyebrow rv">University of South Carolina</div>
+      <h1 class="rv d1">Building the next generation of <em>builders.</em></h1>
+      <p class="lead rv d2">Gamecock Construction Management puts USC students on jobsites, in front of industry, and this March, in competition against the best construction programs in the country.</p>
+      <div class="ctas rv d3"><a class="btn" href="#give">Support the team <span class="ar">→</span></a><a class="btn line" href="#sponsors">Become a sponsor</a></div>
+    </div>
+    <div class="goalbar rv d3" aria-label="Fundraising progress">
+      <div class="row">
+        <div><div class="lbl">Pledged so far</div><div class="amt" data-count="5950">$5,950</div></div>
+        <div><div class="track"><i id="heroFill"></i></div><div class="marks"><span>$0</span><span>Team to Denver · $17,000</span></div></div>
+        <div class="side"><b data-togo>$11,050</b><div class="lbl" style="margin:0">To go</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance"><div class="in"><div class="grid">
+  <div class="stat"><b data-count="17000" data-prefix="$">$17,000</b><em class="ln"><i></i></em><span>Fundraising goal</span></div>
+  <div class="stat"><b data-count="35" data-suffix="%" id="pctStat">35%</b><em class="ln"><i></i></em><span>Funded so far</span></div>
+  <div class="stat"><b data-count="3">3</b><em class="ln"><i></i></em><span>Founding sponsors</span></div>
+  <div class="stat"><b>Denver</b><span>Competing March 2027</span></div>
+</div></div></section>
+
+<section class="sec statement" id="about"><div class="in">
+  <div class="eyebrow c rv">About the club</div>
+  <p class="big rv d1">We're a student organization at the University of South Carolina for students who want to build. We take members onto active jobsites, bring construction companies to campus, connect students with the people who hire, and send a team to compete nationally every year.</p>
+  <a class="tlink rv d2" href="#what">What we do <span>→</span></a>
+</div></section>
+
+<section class="sec services" id="what"><div class="in">
+  <div class="head"><div class="eyebrow c rv">What we do</div><h2 class="rv d1">A full year on the <em>job</em></h2><p class="rv d2">The competition is the headline. Most of the work happens the rest of the year.</p></div>
+  <div class="cards">
+    <div class="card rv"><svg viewBox="0 0 36 36"><path d="M5 25h26M8 25v-3a10 10 0 0 1 20 0v3M15 12V9h6v3M3 29h30"/></svg><span class="k">On site</span><h3>Site visits</h3><p>We walk active jobsites with the project teams running them to see how buildings get scheduled, sequenced and kept safe.</p></div>
+    <div class="card rv d1"><svg viewBox="0 0 36 36"><rect x="5" y="6" width="26" height="17"/><path d="M18 23v6M12 29h12M10 18l5-5 3 3 7-7"/></svg><span class="k">On campus</span><h3>Company presentations</h3><p>Firms come to campus to walk us through their projects, how they work, and what they look for when they hire.</p></div>
+    <div class="card rv"><svg viewBox="0 0 36 36"><circle cx="12" cy="12" r="4.5"/><circle cx="24" cy="12" r="4.5"/><path d="M3 30c0-5 4-8.5 9-8.5s9 3.5 9 8.5M15 30c0-5 4-8.5 9-8.5s9 3.5 9 8.5"/></svg><span class="k">Industry</span><h3>Networking</h3><p>Members meet the contractors, project managers and alumni behind the industry, from a first conversation to an internship.</p></div>
+    <div class="card rv d1"><svg viewBox="0 0 36 36"><path d="M12 5h12v9a6 6 0 0 1-12 0zM12 8H7v2a5 5 0 0 0 5 5M24 8h5v2a5 5 0 0 1-5 5M18 20v4M12 31h12M14 24h8v7h-8z"/></svg><span class="k">National</span><h3>The ABC competition</h3><p>A team represents USC at the ABC Construction Management Competition, bidding a real project against schools from across the country.</p></div>
+  </div>
+</div></section>
+
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="pin" aria-hidden="true">
+      <div class="scene" id="scene">
+        <img src="stage-0.jpg" alt=""><img src="stage-1.jpg" alt=""><img src="stage-2.jpg" alt=""><img src="stage-3.jpg" alt=""><img src="stage-4.jpg" alt=""><img src="stage-5.jpg" alt="">
+        <div class="scan" id="scan"></div>
+      </div>
+      <div class="scenecap"><span class="nm" id="sceneName">Breaking ground</span><span class="pos" id="scenePos"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="bsteps">
+      <div class="bintro" data-stage="0">
+        <div class="eyebrow">The build</div>
+        <h2>Where your gift <em>goes</em></h2>
+        <p>The competition is our biggest cost of the year, so most of every dollar goes toward getting the team to Denver. Scroll to see what each part of the budget builds.</p>
+      </div>
+      <div class="bstep" data-stage="1"><div class="no">Foundation</div><h3>Competition fees</h3><p>Registration with ABC for the Construction Management Competition. Nothing else happens without it.</p><span class="chip">Competition</span></div>
+      <div class="bstep" data-stage="2"><div class="no">Steel frame</div><h3>Software certifications</h3><p>The estimating and scheduling tools the team uses to price the project and build the schedule for the proposal.</p><span class="chip">Competition</span></div>
+      <div class="bstep" data-stage="3"><div class="no">Floor slabs</div><h3>Lodging</h3><p>A place for the team to stay through convention week, from competition day to the awards.</p><span class="chip">Competition</span></div>
+      <div class="bstep" data-stage="4"><div class="no">Curtain wall</div><h3>Flights to Denver</h3><p>Getting the team from Columbia to the ABC Convention in Denver for the in-person rounds.</p><span class="chip">Competition</span></div>
+      <div class="bstep" data-stage="5"><div class="no">Topped out</div><h3>The rest of the year</h3><p>Whatever's left keeps the club running: site visits, networking events and company presentations on campus.</p><span class="chip">Club operations</span><div style="margin-top:var(--s6)"><a class="btn" href="#give">Help us finish it <span class="ar">→</span></a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark comp" id="competition"><div class="in">
+  <div class="top">
+    <div><div class="eyebrow rv">The competition</div><h2 class="rv d1">The ABC Construction Management <em>Competition</em></h2></div>
+    <p class="rv d2">The flagship student event of Associated Builders and Contractors, the national construction trade association. Each school forms its own general contracting firm and competes to win a real project, chosen like a real bid on a price proposal and a technical proposal. In 2026, 30 teams competed on a 700,000-square-foot convention center hotel. In 2027 it comes to ABC Convention in Denver.</p>
+  </div>
+  <div class="tl">
+    <div class="rv"><time>Jan 11 – Mar 7</time><h3>The proposal</h3><p>Done remotely. The team prices the project and writes a technical proposal proving it can build it.</p></div>
+    <div class="rv d1"><time>Mar 9 · Denver</time><h3>Competition day</h3><p>A surprise exercise set by the competition committee, finished in a single day.</p></div>
+    <div class="rv d2"><time>Mar 10 · Denver</time><h3>The interview</h3><p>Shortlisted teams present face to face to judges from ABC member companies.</p></div>
+    <div class="rv d3"><time>Mar 11 · Denver</time><h3>Awards</h3><p>The judges' debrief and the Careers in Construction Awards.</p></div>
+  </div>
+  <div class="judged rv"><span class="lbl">Judged on</span><ul><li>Estimating</li><li>Scheduling</li><li>Project management</li><li>Safety</li><li>Quality control</li><li>Presentation</li></ul></div>
+  <p class="fine">Dates from ABC's 2027 competition page. Competitors must be undergraduates in ABC's National Student Chapter Network.</p>
+</div></section>
+
+<section class="sec sponsors" id="sponsors"><div class="in">
+  <div class="head"><div class="eyebrow c rv">Our sponsors</div><h2 class="rv d1">Built with the support of</h2><p class="rv d2">Thank you to the companies that have already invested in our team.</p></div>
+  <div class="logos rv">
+    <div><img src="logo-grace.png" alt="Grace Construction Group"></div>
+    <div><img src="logo-millervalentine.png" alt="Miller Valentine Construction"></div>
+    <div><img src="logo-thompsonturner.png" alt="Thompson Turner Construction"></div>
+  </div>
+  <div class="perks">
+    <div class="slide rv" aria-label="Preview of the sponsor slide in our competition deck">
+      <div class="sh"><span>Gamecock Construction Management · ABC CMC 2027</span><img src="mark.png" alt=""></div>
+      <div class="st">Thank you to our <em>sponsors</em></div>
+      <div class="sl"><div><img src="logo-grace.png" alt=""></div><div><img src="logo-millervalentine.png" alt=""></div><div><img src="logo-thompsonturner.png" alt=""></div><div class="you">Your logo</div></div>
+    </div>
+    <div class="rv d1">
+      <div class="eyebrow">Sponsorship</div>
+      <h2>Put your name in front of the <em>judges</em></h2>
+      <ul>
+        <li>Your logo on the sponsor slide of the deck our team presents in Denver</li>
+        <li>Seen by judges and contractors from across the country</li>
+        <li>Listed on this page with the rest of our sponsors</li>
+        <li>An invoice through the University if your company needs one</li>
+      </ul>
+      <a class="btn" href="#contact">Talk to us about sponsoring <span class="ar">→</span></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec board" id="contact"><div class="in"><div class="grid">
+  <figure class="rv"><img src="board.jpg" alt="The Gamecock Construction Management board outside the Molinaroli College of Engineering and Computing"><figcaption>Our board · 300 Main Street, Columbia</figcaption></figure>
+  <div class="rv d1">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Talk to the <em>board</em></h2>
+    <p style="margin-top:var(--s5)">Questions about giving, sponsoring or an invoice for your company? Reach any of us directly. For gifts over $1,000, please contact us first.</p>
+    <div class="people">
+      <a href="mailto:mluca@email.sc.edu"><b>Michael Luca</b><span>mluca@email.sc.edu</span></a>
+      <a href="mailto:resvanis@email.sc.edu"><b>Alexander Resvanis</b><span>resvanis@email.sc.edu</span></a>
+      <a href="mailto:rosenjm@email.sc.edu"><b>Jacob Rosen</b><span>rosenjm@email.sc.edu</span></a>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="sec give" id="give"><div class="in">
+  <div class="grid">
+    <div>
+      <div class="eyebrow rv">How to give</div>
+      <h2 class="rv d1">Two minutes at donate.sc.edu</h2>
+      <div class="code rv d2">
+        <div class="lbl">Fund code</div>
+        <div class="c">A32991</div>
+        <div class="act"><button class="btn" id="copy" type="button">Copy fund code</button><a class="btn line" href="https://donate.sc.edu">Open donate.sc.edu <span class="ar">→</span></a></div>
+      </div>
+      <p class="sub rv d3">Gifts go to The Gamecock Construction Management Club Fund at the University of South Carolina Educational Foundation.</p>
+    </div>
+    <div class="rv d1">
+      <ol class="how">
+        <li><div><b>Go to <a href="https://donate.sc.edu">donate.sc.edu</a></b><span>Or scan the code below with your phone camera.</span></div></li>
+        <li><div><b>Search A32991</b><span>Enter the code in the fund search box exactly as shown, then select the fund that appears.</span></div></li>
+        <li><div><b>Choose your amount</b><span>Complete your gift. Every dollar moves the bar at the top of this page.</span></div></li>
+      </ol>
+      <div class="qr"><img src="qr.png" alt="QR code for donate.sc.edu" width="104" height="104"><div><b>Scan to give</b><span>Opens donate.sc.edu</span></div></div>
+    </div>
+  </div>
+  <div class="terms">
+    <div class="rv"><b>Over $1,000</b>Please contact us before giving. If your company needs an invoice for its records, we'll work with the University to provide one.</div>
+    <div class="rv d1"><b>$1,000 or less</b>Give directly online. If your company requires an invoice, contact us first.</div>
+    <div class="rv d2"><b>Tax receipts</b>The University sends one automatically once your gift is processed, usually two to three days after it arrives.</div>
+  </div>
+  <p class="legal">Contributions are managed by the University of South Carolina Educational Foundation under its accounts payable policy. The Foundation and the University do not provide legal, financial or tax advice; please consult your own advisors.</p>
+</div></section>
+
+<section class="sec cta"><div class="in">
+  <div class="eyebrow c rv">Road to Denver</div>
+  <h2 class="rv d1">Help us put up the <em>last floor.</em></h2>
+  <div class="row rv d2"><a class="btn" href="#give">Give now <span class="ar">→</span></a><a class="btn line" href="#contact">Sponsor the team</a></div>
+</div></section>
+
+<footer><div class="in">
+  <div class="grid">
+    <div>
+      <a class="logo" href="#top"><img src="mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
+      <p>A student organization at the University of South Carolina's Molinaroli College of Engineering and Computing.</p>
+    </div>
+    <div><h4>Navigate</h4><ul><li><a href="#about">About</a></li><li><a href="#what">What we do</a></li><li><a href="#build">The build</a></li><li><a href="#competition">Competition</a></li><li><a href="#sponsors">Sponsors</a></li></ul></div>
+    <div><h4>Give</h4><ul><li><a href="https://donate.sc.edu">donate.sc.edu</a></li><li>Fund code A32991</li><li><a href="#give">How to give</a></li><li><a href="#contact">Sponsor the team</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:mluca@email.sc.edu">mluca@email.sc.edu</a></li><li><a href="mailto:resvanis@email.sc.edu">resvanis@email.sc.edu</a></li><li><a href="mailto:rosenjm@email.sc.edu">rosenjm@email.sc.edu</a></li><li>300 Main Street, Columbia, SC</li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 Gamecock Construction Management</span><span>University of South Carolina</span></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  // ---- Update these as pledges come in ----
+  const PLEDGED = 5950, GOAL = 17000;
+
+  const pct = Math.min(1, PLEDGED / GOAL);
+  const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-pledged]').forEach(e => e.textContent = fmt(PLEDGED));
+  document.querySelectorAll('[data-togo]').forEach(e => e.textContent = fmt(GOAL - PLEDGED));
+  document.querySelector('.goalbar [data-count]').dataset.count = PLEDGED;
+  const ps = document.getElementById('pctStat'); ps.dataset.count = Math.round(pct * 100);
+  const heroFill = document.getElementById('heroFill'), navGoal = document.querySelector('.navgoal');
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // smooth in and out
+  (() => { if (reduce) return navGoal.style.setProperty('--p', pct * 100 + '%');
+    const t0 = performance.now() + 400, d = 3200;
+    const f = t => { const k = Math.max(0, Math.min(1, (t - t0) / d)); navGoal.style.setProperty('--p', pct * 100 * ease(k) + '%'); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f); })();
+
+  // count-up: the number and its line rise together
+  const countUp = el => {
+    const end = +el.dataset.count, hero = !!el.closest('.goalbar'), pre = el.dataset.prefix || (hero ? '$' : ''), suf = el.dataset.suffix || '';
+    const line = hero ? heroFill : el.parentElement.querySelector('.ln i');
+    const lineEnd = hero ? pct : (suf === '%' ? end / 100 : 1);
+    const show = k => { el.textContent = pre + Math.round(end * k).toLocaleString('en-US') + suf; if (line) line.style.width = lineEnd * k * 100 + '%'; };
+    if (reduce) return show(1);
+    show(0);
+    const t0 = performance.now(), d = hero ? 3400 : 2800;
+    const step = t => { const k = Math.min(1, (t - t0) / d); show(ease(k)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in-view');
+    e.target.querySelectorAll?.('[data-count]').forEach(countUp);
+    if (e.target.matches('[data-count]')) countUp(e.target);
+    io.unobserve(e.target);
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv, .stats .grid').forEach(el => io.observe(el));
+
+  // nav
+  const nav = document.getElementById('nav');
+  const onNav = () => nav.classList.toggle('solid', scrollY > 40);
+  // menu
+  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  const setMenu = open => { document.body.classList.toggle('menu-open', open); menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); document.body.style.overflow = open ? 'hidden' : ''; };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // scroll-built crane scene
+  const layers = [...document.querySelectorAll('#scene img')];
+  const steps = [...document.querySelectorAll('[data-stage]')];
+  const scan = document.getElementById('scan'), nameEl = document.getElementById('sceneName'), pos = [...document.querySelectorAll('#scenePos i')];
+  const pin = document.querySelector('.pin');
+  const names = ['Breaking ground', 'Foundation', 'Steel frame', 'Floor slabs', 'Curtain wall', 'Topped out'];
+  let cur = -1;
+  const build = () => {
+    const vh = innerHeight, mobile = innerWidth <= 960;
+    const line = mobile ? pin.getBoundingClientRect().bottom + vh * .18 : vh * .62, span = mobile ? vh * .3 : vh * .45;
+    let now = 0, sp = null;
+    for (let i = 1; i < layers.length; i++) {
+      const st = steps[i]; if (!st) break;
+      let p = (line + span / 2 - st.getBoundingClientRect().top) / span;
+      p = Math.max(0, Math.min(1, p)); if (reduce) p = p > .5 ? 1 : 0;
+      layers[i].style.clipPath = `inset(${((1 - p) * 100).toFixed(2)}% 0 0 0)`;
+      if (p > .5) now = i;
+      if (p > 0 && p < 1) sp = p;
+    }
+    if (sp !== null) { scan.style.opacity = 1; scan.style.top = (1 - sp) * 100 + '%'; } else scan.style.opacity = 0;
+    if (now !== cur) { cur = now; nameEl.textContent = names[now]; pos.forEach((t, i) => t.classList.toggle('on', i <= now)); }
+  };
+  let raf = 0;
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onNav(); build(); }); };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+  onNav(); build();
+
+  // copy fund code
+  const toast = document.getElementById('toast');
+  const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(say.h); say.h = setTimeout(() => toast.classList.remove('on'), 1800); };
+  document.getElementById('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText('A32991'); say('Fund code A32991 copied'); } catch (e) { say('Fund code: A32991'); } });
+}
+</script>
+</body>
+</html>
