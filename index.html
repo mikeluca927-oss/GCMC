@@ -223,7 +223,8 @@ body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
 .people{margin-top:var(--s6);border-top:1px solid var(--line)}
 .people a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s}
 .people a:hover{padding-left:var(--s2)}
-.people b{font:600 24px/1.2 var(--serif);text-transform:uppercase}
+.people b{display:block;font:600 24px/1.2 var(--serif);text-transform:uppercase}
+.people .role{display:block;margin-top:4px;font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 .people span{font-size:13.5px;color:var(--g2);overflow-wrap:anywhere}
 
 /* give */
@@ -480,9 +481,10 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
     <h2>Talk to the <em>board</em></h2>
     <p style="margin-top:var(--s5)">Questions about giving, sponsoring or an invoice for your company? Reach any of us directly. For gifts over $1,000, please contact us first.</p>
     <div class="people">
-      <a href="mailto:mluca@email.sc.edu"><b>Michael Luca</b><span>mluca@email.sc.edu</span></a>
-      <a href="mailto:resvanis@email.sc.edu"><b>Alexander Resvanis</b><span>resvanis@email.sc.edu</span></a>
-      <a href="mailto:rosenjm@email.sc.edu"><b>Jacob Rosen</b><span>rosenjm@email.sc.edu</span></a>
+      
+      <a href="mailto:resvanis@email.sc.edu"><div><b>Alexander Resvanis</b><small class="role">Co-President</small></div><span>resvanis@email.sc.edu</span></a>
+      <a href="mailto:rosenjm@email.sc.edu"><div><b>Jacob Rosen</b><small class="role">Co-President</small></div><span>rosenjm@email.sc.edu</span></a>
+      <a href="mailto:mluca@email.sc.edu"><div><b>Michael Luca</b><small class="role">Treasurer</small></div><span>mluca@email.sc.edu</span></a>
     </div>
   </div>
 </div></div></section>
