@@ -385,6 +385,20 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
 .roster li span{grid-column:1/-1;font:600 10.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:4px}
 @media(max-width:960px){.roster ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5)}}
 @media(max-width:600px){.roster ul{grid-template-columns:minmax(0,1fr)}.roster{margin-top:var(--s8)}}
+
+.open{color:var(--ink2);margin:var(--s4) 0 0}
+.after{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s7);align-items:center;margin-top:var(--s8);padding:var(--s6);background:rgba(0,0,0,.22);border-left:3px solid #fff}
+.after .n{display:block;font:700 30px/1 var(--serif);color:rgba(255,255,255,.55);margin-bottom:var(--s3)}
+.after h3{font-size:30px;margin-bottom:var(--s3)}
+.after p{margin:0;color:rgba(255,255,255,.78);font-size:15.5px;max-width:52ch}
+.mails{display:grid;gap:var(--s2)}
+.mails a{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);background:#fff;color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.mails a::after{content:"Email →";font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.mails a:hover{background:var(--ink);color:#fff}.mails a:hover::after{color:#fff}
+.mails b{font:600 22px/1 var(--serif);text-transform:uppercase}
+.mails span{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-left:auto;margin-right:var(--s4)}
+@media(max-width:960px){.after{grid-template-columns:minmax(0,1fr);gap:var(--s5);padding:var(--s5)}}
+@media(max-width:600px){.mails span{display:none}}
 </style>
 </head>
 <body>
@@ -502,11 +516,13 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
     <div class="rv d1">
       <div class="eyebrow">Sponsorship</div>
       <h2>Put your name in front of the <em>judges</em></h2>
+      <p class="open">Anyone can give, at any amount. Companies that donate get their logo on our materials:</p>
       <ul>
         <li>Your logo on the sponsor slide of the deck our team presents in Denver</li>
         <li>Seen by judges and contractors from across the country</li>
         <li>Listed on this page with the rest of our sponsors</li>
         <li>An invoice through the University if your company needs one</li>
+        <li>Just email us your logo after you give</li>
       </ul>
       <a class="btn" href="#contact">Talk to us about sponsoring <span class="ar">→</span></a>
     </div>
@@ -552,7 +568,7 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
         <div class="c">A32991</div>
         <div class="act"><button class="btn" id="copy" type="button">Copy fund code</button><a class="btn line" href="https://donate.sc.edu/?fund=5e90a671-d09e-4ea8-a359-6f29a6bb347c" target="_blank" rel="noopener">Donate now <span class="ar">→</span></a></div>
       </div>
-      <p class="sub rv d3">Gifts go to The Gamecock Construction Management Club Fund at the University of South Carolina Educational Foundation.</p>
+      <p class="sub rv d3">Open to anyone: alumni, families, friends and companies. Gifts go to The Gamecock Construction Management Club Fund at the University of South Carolina Educational Foundation. Companies that give get their logo on our competition deck and this site.</p>
     </div>
     <div class="rv d1">
       <ol class="how">
@@ -561,6 +577,18 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--
         <li><div><b>Choose your amount</b><span>Complete your gift. Every dollar moves the bar at the top of this page.</span></div></li>
       </ol>
       <div class="qr"><img src="qr.png" alt="QR code for donate.sc.edu" width="104" height="104"><div><b>Scan to give</b><span>Opens USC's giving page with our fund selected</span></div></div>
+    </div>
+  </div>
+  <div class="after rv">
+    <div>
+      <span class="n">04</span>
+      <h3>After you give, let us know</h3>
+      <p>Please email Mike, Jacob or Alex with your name, the amount and the date. That's how we keep the total on this page accurate, thank you properly and, for companies, get your logo onto the deck. Tapping a name opens an email that's already filled out.</p>
+    </div>
+    <div class="mails">
+      <a href="mailto:mluca@email.sc.edu?subject=Gamecock%20CM%20donation&amp;body=Hi%2C%0A%0AI%20just%20made%20a%20gift%20to%20the%20Gamecock%20Construction%20Management%20Club%20Fund%20%28A32991%29.%0A%0AName%3A%0ACompany%20%28if%20any%29%3A%0AAmount%3A%0ADate%20given%3A%0A%0AIf%20this%20is%20a%20company%20gift%2C%20I%27ve%20attached%20our%20logo%20for%20the%20competition%20deck.%0A%0AThanks%21"><b>Mike Luca</b><span>Director of Finance</span></a>
+      <a href="mailto:rosenjm@email.sc.edu?subject=Gamecock%20CM%20donation&amp;body=Hi%2C%0A%0AI%20just%20made%20a%20gift%20to%20the%20Gamecock%20Construction%20Management%20Club%20Fund%20%28A32991%29.%0A%0AName%3A%0ACompany%20%28if%20any%29%3A%0AAmount%3A%0ADate%20given%3A%0A%0AIf%20this%20is%20a%20company%20gift%2C%20I%27ve%20attached%20our%20logo%20for%20the%20competition%20deck.%0A%0AThanks%21"><b>Jacob Rosen</b><span>Co-President</span></a>
+      <a href="mailto:resvanis@email.sc.edu?subject=Gamecock%20CM%20donation&amp;body=Hi%2C%0A%0AI%20just%20made%20a%20gift%20to%20the%20Gamecock%20Construction%20Management%20Club%20Fund%20%28A32991%29.%0A%0AName%3A%0ACompany%20%28if%20any%29%3A%0AAmount%3A%0ADate%20given%3A%0A%0AIf%20this%20is%20a%20company%20gift%2C%20I%27ve%20attached%20our%20logo%20for%20the%20competition%20deck.%0A%0AThanks%21"><b>Alex Resvanis</b><span>Co-President</span></a>
     </div>
   </div>
   <div class="terms">
