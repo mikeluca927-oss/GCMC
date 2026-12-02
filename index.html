@@ -581,9 +581,15 @@ body.menu-open .nav{box-shadow:none!important}
   .logos .t3{grid-column:1/4;width:100%!important;height:64px!important}.logos .t3 img{max-width:94%!important;max-height:34px!important}
   .logos .t4{grid-column:4/7;width:100%!important;height:64px!important}.logos .t4 img{max-width:76%!important;max-height:32px!important}
 }
+
+.skip{position:absolute;left:12px;top:-60px;z-index:999;background:#73000a;color:#fff;padding:10px 16px;font-weight:600;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible{outline:3px solid #d8434f;outline-offset:3px;border-radius:2px}
+.fnote{margin-top:14px;font-size:12px;line-height:1.6;opacity:.7;max-width:900px}
 </style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
 <header class="nav" id="nav"><div class="in">
   <a class="logo" href="/" data-sec="top"><img src="/mark.png" alt=""><span><b>Gamecock</b><small>Construction Management Club</small></span></a>
@@ -657,7 +663,7 @@ body.menu-open .nav{box-shadow:none!important}
   <div class="wrap">
     <div class="pin" aria-hidden="true">
       <div class="scene" id="scene">
-        <img src="/stage-0.jpg" srcset="/stage-0-sm.jpg 900w, /stage-0.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"><div class="lay"><img src="/stage-1.jpg" srcset="/stage-1-sm.jpg 900w, /stage-1.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div><div class="lay"><img src="/stage-2.jpg" srcset="/stage-2-sm.jpg 900w, /stage-2.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div><div class="lay"><img src="/stage-3.jpg" srcset="/stage-3-sm.jpg 900w, /stage-3.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div><div class="lay"><img src="/stage-4.jpg" srcset="/stage-4-sm.jpg 900w, /stage-4.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div><div class="lay"><img src="/stage-5.jpg" srcset="/stage-5-sm.jpg 900w, /stage-5.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="" decoding="async"></div>
+        <img src="/stage-0.jpg" srcset="/stage-0-sm.jpg 900w, /stage-0.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="Empty site with survey stakes" decoding="async"><div class="lay"><img src="/stage-1.jpg" srcset="/stage-1-sm.jpg 900w, /stage-1.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="Excavation and footings" decoding="async"></div><div class="lay"><img src="/stage-2.jpg" srcset="/stage-2-sm.jpg 900w, /stage-2.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="Foundation and slab" decoding="async"></div><div class="lay"><img src="/stage-3.jpg" srcset="/stage-3-sm.jpg 900w, /stage-3.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="Steel frame going up" decoding="async"></div><div class="lay"><img src="/stage-4.jpg" srcset="/stage-4-sm.jpg 900w, /stage-4.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="Building enclosed" decoding="async"></div><div class="lay"><img src="/stage-5.jpg" srcset="/stage-5-sm.jpg 900w, /stage-5.jpg 1600w" sizes="(max-width: 960px) 100vw, 58vw" alt="Finished building" decoding="async"></div>
         <div class="scan" id="scan"></div>
       </div>
       <div class="scenecap"><span class="nm" id="sceneName">Breaking ground</span><span class="pos" id="scenePos"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -827,6 +833,7 @@ body.menu-open .nav{box-shadow:none!important}
     <div><h4>Contact</h4><ul><li><a href="mailto:mluca@email.sc.edu">mluca@email.sc.edu</a></li><li><a href="mailto:resvanis@email.sc.edu">resvanis@email.sc.edu</a></li><li><a href="mailto:rosenjm@email.sc.edu">rosenjm@email.sc.edu</a></li><li>300 Main Street, Columbia, SC</li></ul></div>
   </div>
   <div class="bot"><span>© 2026 Gamecock Construction Management</span><span>University of South Carolina</span></div>
+  <p class="fnote">The Gamecock Construction Management Club is a student organization at the University of South Carolina. This is a student-run site, not an official University website. Privacy: this site uses no cookies, ads or tracking and does not collect personal information. Donations are made through the University's giving site, and gift receipts, refunds and payment questions are handled by the University. Sponsor names and logos are shown with permission.</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
