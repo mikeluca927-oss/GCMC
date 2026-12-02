@@ -537,7 +537,7 @@ body.menu-open .nav{box-shadow:none!important}
 /* four sponsors */
 .logos{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .logos img[src*="hac"]{height:84px}
-.slide .sl{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.slide .sl{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 @media(max-width:960px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){.logos{grid-template-columns:minmax(0,1fr)!important}.logos img[src*="hac"]{height:64px}}
 
@@ -582,6 +582,26 @@ body.menu-open .nav{box-shadow:none!important}
   .logos .t4{grid-column:4/7;width:100%!important;height:64px!important}.logos .t4 img{max-width:76%!important;max-height:32px!important}
 }
 
+
+/* sponsor logos v4: five sponsors, two tiered rows */
+.logos{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:28px 24px!important;max-width:1000px;margin-left:auto!important;margin-right:auto!important}
+.logos>a{width:100%!important;display:flex;align-items:center;justify-content:center}
+.logos .t1{grid-column:1/5;height:130px!important}.logos .t1 img{max-height:110px!important;max-width:100%!important}
+.logos .t2{grid-column:5/9;height:130px!important}.logos .t2 img{max-height:118px!important;max-width:70%!important}
+.logos .t2b{grid-column:9/13;height:130px!important}.logos .t2b img{max-height:76px!important;max-width:88%!important}
+.logos .t3{grid-column:3/7;height:90px!important}.logos .t3 img{max-height:46px!important;max-width:88%!important}
+.logos .t4{grid-column:7/11;height:90px!important}.logos .t4 img{max-height:50px!important;max-width:62%!important}
+@media(max-width:860px){
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 16px!important}
+  .logos .t1{grid-column:1/-1;height:104px!important}.logos .t1 img{max-width:76%!important;max-height:92px!important}
+  .logos .t2{grid-column:1/2;height:88px!important}.logos .t2 img{max-height:80px!important;max-width:80%!important}
+  .logos .t2b{grid-column:2/3;height:88px!important}.logos .t2b img{max-height:50px!important;max-width:94%!important}
+  .logos .t3{grid-column:1/2;height:60px!important}.logos .t3 img{max-height:30px!important;max-width:92%!important}
+  .logos .t4{grid-column:2/3;height:60px!important}.logos .t4 img{max-height:34px!important;max-width:64%!important}
+}
+.logos .t1,.logos .t2,.logos .t2b,.logos .t3,.logos .t4{width:100%!important}
+@media(min-width:861px){.logos .t1 img{max-height:120px!important}.logos .t2 img{max-width:66%!important;max-height:98px!important}.logos .t2b img{max-width:74%!important;max-height:64px!important}.logos .t3 img{max-width:84%!important;max-height:44px!important}.logos .t4 img{max-width:52%!important;max-height:52px!important}}
+@media(max-width:860px){.logos .t2b img{max-width:86%!important;max-height:46px!important}}
 .skip{position:absolute;left:12px;top:-60px;z-index:999;background:#73000a;color:#fff;padding:10px 16px;font-weight:600;text-decoration:none;transition:top .15s}
 .skip:focus{top:12px}
 a:focus-visible,button:focus-visible{outline:3px solid #d8434f;outline-offset:3px;border-radius:2px}
@@ -615,9 +635,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #d8434f;outline-offset:3p
     </div>
     <div class="goalbar rv d3" aria-label="Fundraising progress">
       <div class="row">
-        <div><div class="lbl">Pledged so far</div><div class="amt" data-count="8950">$8,950</div></div>
+        <div><div class="lbl">Pledged so far</div><div class="amt" data-count="10450">$10,450</div></div>
         <div><div class="track"><i id="heroFill"></i><span class="run" id="heroRun"><span class="dot"></span></span></div><div class="marks"><span>$0</span><span>Team to Denver · $17,000</span></div></div>
-        <div class="side"><b data-togo>$8,050</b><div class="lbl" style="margin:0">To go</div></div>
+        <div class="side"><b data-togo>$6,550</b><div class="lbl" style="margin:0">To go</div></div>
       </div>
     </div>
   </div>
@@ -625,8 +645,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #d8434f;outline-offset:3p
 
 <section class="stats" aria-label="At a glance"><div class="in"><div class="grid">
   <div class="stat"><b data-count="17000" data-prefix="$">$17,000</b><em class="ln"><i></i></em><span>Fundraising goal</span></div>
-  <div class="stat"><b data-count="53" data-suffix="%" id="pctStat">53%</b><em class="ln"><i></i></em><span>Funded so far</span></div>
-  <div class="stat"><b data-count="4">4</b><em class="ln"><i></i></em><span>Founding sponsors</span></div>
+  <div class="stat"><b data-count="61" data-suffix="%" id="pctStat">61%</b><em class="ln"><i></i></em><span>Funded so far</span></div>
+  <div class="stat"><b data-count="5">5</b><em class="ln"><i></i></em><span>Founding sponsors</span></div>
   <div class="stat"><b>Denver</b><em class="ln"><i style="transform:none"></i></em><span>Competing March 2027</span></div>
 </div></div></section>
 
@@ -707,6 +727,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #d8434f;outline-offset:3p
   <div class="logos rv">
     <a class="t1" href="https://www.millervalentine.com/" target="_blank" rel="noopener" title="Visit Miller Valentine Construction"><img src="/logo-millervalentine.png" alt="Miller Valentine Construction"></a>
     <a class="t2" href="https://www.housearchitectureandconstruction.com/" target="_blank" rel="noopener" title="Visit House Architecture &amp; Construction, PLLC"><img src="/logo-hac.png" alt="House Architecture &amp; Construction, PLLC"></a>
+    <a class="t2b" href="https://mccroryconstruction.com/" target="_blank" rel="noopener" title="Visit McCrory Construction"><img src="/logo-mccrory.png" alt="McCrory Construction"></a>
     <a class="t3" href="https://turner.thompsonconstructiongroup.com/" target="_blank" rel="noopener" title="Visit Thompson Turner Construction"><img src="/logo-thompsonturner.png" alt="Thompson Turner Construction"></a>
     <a class="t4" href="https://gracebuilds.com/" target="_blank" rel="noopener" title="Visit Grace Construction Group"><img src="/logo-grace.png" alt="Grace Construction Group"></a>
   </div>
@@ -714,7 +735,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #d8434f;outline-offset:3p
     <div class="slide rv" aria-label="Preview of the sponsor slide in our competition deck">
       <div class="sh"><span>Gamecock Construction Management · ABC CMC 2027</span><img src="/mark.png" alt=""></div>
       <div class="st">Thank you to our <em>sponsors</em></div>
-      <div class="sl"><div><img src="/logo-millervalentine.png" alt=""></div><div><img src="/logo-hac.png" alt=""></div><div><img src="/logo-thompsonturner.png" alt=""></div><div><img src="/logo-grace.png" alt=""></div><div class="you">Your logo</div></div>
+      <div class="sl"><div><img src="/logo-millervalentine.png" alt=""></div><div><img src="/logo-hac.png" alt=""></div><div><img src="/logo-mccrory.png" alt=""></div><div><img src="/logo-thompsonturner.png" alt=""></div><div><img src="/logo-grace.png" alt=""></div><div class="you">Your logo</div></div>
     </div>
     <div class="rv d1">
       <div class="eyebrow">Sponsorship</div>
@@ -840,7 +861,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #d8434f;outline-offset:3p
 <script>
 {
   // ---- Update these as pledges come in ----
-  const PLEDGED = 8950, GOAL = 17000;
+  const PLEDGED = 10450, GOAL = 17000;
 
   const pct = Math.min(1, PLEDGED / GOAL);
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
